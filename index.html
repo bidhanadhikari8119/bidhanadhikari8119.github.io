@@ -208,6 +208,8 @@
     opacity: 0; transition: opacity .6s, color .2s;
   }
   .replay svg { width: 15px; height: 15px; }
+  .stage-photo { position: absolute; left: 6%; top: 4%; width: 88%; height: auto; border-radius: 50%; border: 2px solid var(--saffron); }
+  .stage-photo[hidden] { display: none; }
   .replay.show { opacity: 1; }
   .replay:hover { color: var(--saffron); }
   @media (max-width: 899px) {
@@ -524,7 +526,8 @@
         </a>
       </div>
     </div>
-    <div class="stage" id="stage" role="img" aria-label="Bidhan's face drawn by about 1,800 glowing drones">
+    <div class="stage" id="stage" role="img" aria-label="Bidhan's face drawn by thousands of glowing drones">
+      <img class="stage-photo" src="bidhan-circle.jpg" width="420" height="420" alt="" hidden>
       <button class="replay" id="replay" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
         Replay the drone show
@@ -986,134 +989,171 @@ const revealObserver = new IntersectionObserver(entries => {
 }, { rootMargin: "0px 0px -10% 0px" });
 document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
 
-// ---------- Drone show: your photo, drawn by 1,800 drones ----------
-// Each drone takes off from the ground, joins a swarm, forms a spinning sphere,
-// then flies to its spot in the portrait. The spots were made from Bidhan's photo:
-// 3 numbers per drone (x, y, brightness), packed as text below.
-const DRONE_POINTS = "dkzSSEB9l7bRqCjMUVyRvYF8smjUpLbRhkjMUrbRTnuNaGygSyPFnZlDarXRK5iqmUa3m1bHcTbqHZHxyYi4PEwuWjXUYWClWHqtUSOLbxdTSoG3jHhFZjblj2zkry06ijLKVT+kulhzqXqZjk+HlU2rg1C0fza8fRWjpLjRpGXtaV51u5hlqS4sRTCyg4RUhIL3cR43UTiPbh46mLvRZhTJpb7RvYSCkoBIIJD0w4dyYpVSQUVGm02msr/RYXyCP2KHfSt+tyqHYSzbgUCkYmnoPkcqdbjRp2Hvh4WgQjDBR3GAbTPQaDndjyfQZx4zQFgian9IZTrbkGLKXlyUPpi1wJCmiTu8gYP/ujhFiRjdg4apbbvRi2v0VSVzTn+Jtj+Nik2gsEGxqL3RVLrRt5FruE+NrC15SCaBkmyrr0m7arjRm4Wse7jRZWBip1k/kWq4l5HKYRhBVCpRcI+tRWPDULrRckvdSyfrm5Zcq7TRnhyITowxXR9YUnuhikO3mCeGoFeVkjGQp09lUFNEUT6en3+xkx/+V27KULHRdbzRXVpji41hpbzRO0NRQlJfkrjRn1AxOFulLonYe4mqUJJlUpdahCKcXEupkDOkJ4rwwWN+Riy1h3UdeyQjiC+rjpiVRZmWSWbtwkAeGpDBkntSqH6mdVGBmzGQsi80WJJVWFhcSkOGiUnOpo19komYWXKtjoqRrlI4JpL2S2PojkjqlYK4hDyxmzyxQr/RoJVQxUeKiyTyo2zcTT6Lg7HRpS8hRCjIiydZqJhEdVRZZ2bvbHdvhrLRpbTRfmfwkCHGcyGRPTl0v4ZrnVSrs7TROIXhvjwyi77RaobCaHlgdnK+Qz03lXV3qjEjaki5lGCrr0a6S4iKqSy6hB1xvUI6ghxNkW63gLbRvHKfOojSpIh+dnU1WSuZcVhhSy9fmiqbZm6quimIUHKEwYlibJljO77RlY3HhmTXwlQ2WY1wnBh/O1NHxT9edb7RcVVTqV3ZwksffU3JQingUR4/aXKElym/nl2Yyo/KiINRabLRho+PgmfzUSqiiJLPQDtCr0+znjWFP5WRIJe/n02lvGAtbBw+alyhZDPgdlpzpoGpp2rkgr7RVWXuToZxU028sDc7aiROgiuSvU5KWyeCR7vRUVC9im/kRYD/kbTRtFCemC2FS02pO05NVESndX6ssb3Rq2zWS5hmjznsgpPRSTNNaRSCt4kuuCyBeJiXen51miAyalZhjFVMwDR+UG26gmD+N5ejZizfTk2pW7fReLrRfDC5U0KftGW0Ym3CgD2rhlCqbSvAhyKzqU6vmlleoFKdr7rRcXDljyO6lSpQdbTRsYN6Z1E+uEWOcGmyZBk6y4bfZxpoNYruUr/RY4KNOkedT444bDfgtzxVs7bRSJegcGPXo3HNlW6pTnCemWTmQ7bRkUbCnUSrUWrlUYR+PbzRREZuKo/mXItyrB6WN47jkyQ6uEqcgy2nlnhrnnlhlxl4u2ZOhWLquCeEmVEoexunc03GnCx1gUnZtmuanHV3R2y4Ub3RZ4XHfDnBHpPpiiDbsHiItmeqaB2ipnmvh0K7X1dRqlhaO2F8ioagIpLglT61hSrUcy/BlWPbNZCxSbPRg3lVlLrRZXCYnZNSs1Z/WSXHiGrnsFGedS7QrS8sOj1+o3/WOrHRrz+Tw11bWC/eTzyrtG6Ob06mciyraGBpm0unc3K5ZVdpUC9gf5WXh3G9WX63cSJbTYFZi3pePbHRVTqvbrnRTiKxhxt8x4W/xovQRZWVu1tXZi7ssYwlVDeRfYD0WShOsJlFcpKkSpVsp0mvkkjOi0bOT1G6Py/DOpmst02aX7XRuWWSgncmni9RX7nRVXiHfT6vr1eToJhFujRaf1elp5ReYR5hoGHXrXhxoW/eRrHRRHbLVihGkbvRYpFounBdPIbKOJX3vFRiqD6tXyeSUDVFULjRW7/RbHWYObPRZGvORSrswjlXTFC0U2P2gGrvJIvHgRqTWU2lU1+8RUh8Xi7mLpHtMJWHeLHRohzSeEXHmbPRdobFhrnReVyzm1zSsHRwSUaKrpYjUJRpjrrRwY2xtrvRkhXXhX/tRb/Rqjx4eIX0rWHhkja8lCdInldJTHh7Wnh+VbXRKom/NZWqepTSRL3Rd4mjYhuyPIzbxYWDS2j1QpOjRTg/TiTaaCvnkyKzaEW4lBmrk055bimGkFyHP0Etd73RrpMvQVwvXW3WlR2DOUFmZECzSo9DVjXImz+qczTXZ2navjk1dTnIo16KcSlveRLDXyBXUzSCZV2bW5lcYr7Rpm7buzZDmW2vVV3FqDhYa2CgfnPLxImsuYuew01APEomVJJoG5PMrVyVfoL/tYVGSzpkYnGMmoO1mZlCI43NpbrRoSpZgFnOM4imfzOuuEGThDWpdnDppSqUxUKJgiWHax4rWhs3lLzRS4Xve3Z8p7vRSVqZXTzMZLHRiR6AvEZCwU8eQYTeHI7PrE7OXlJphrXReoStq3aMa5dugXTLVyEuRVibnZBxsVucr17SckCeioJhuIFEi5LDSbbRcUfYqXOwkbbRdnmBuH5esn6NgJeGYEC6pmfvwoJ+yoO1bn+Me1/Rf179vFcvP04hTkGJkIKPhLvRghLify6hcEXAtrTRkR3WqVt1poV8W2rnP73RnCamhJW6HZXPl4HniDPQq5gsdiuKpB+EummCYoySeFKSXYh8YRaMTJQ3vmNrYGTrPbfRhr3RSrrRSC+qXLXRbnNcpHzVpTZVjbvRh5iYPlpKeLTRg1zOSZKNaHZfhlSAiCdfnE9JiytNZJhKVGvEnzqVckO1jGCllnqjX5VRRUFstC0fdB2RaILRoBmrhEClaLTRxF9mVoppw4vCVLjRWyE5gBLTko+dt3l8pzNImUKna0a1lLHRmbfRvUtcZ2PinjJURjdPfFvhfYV6e2nzoVW5xZamPTSSXmftPo7ibpWxtlOOryaEYGzWsnqFPrrRuYRKZrLRnoWfsyKRrSpoVTO2YkqkeS+1fClTTXWLqZI1TTI6f7jRSLjRmWnqSi2rXSMqhW7jdzXdeCdOSHxywVpokFZcdXg3sGXhTJIljnxdaJlPoD27jSLlm7zRcHnIVLzRq4xHo1aptTkcVnKoeE+qjTysMpe2c2fJeBTZwjw0nHCtPrLRmbnRnF99WjLvo4tuN4e2sSWLRijXTWvVc4N2YT7CPTdqhLTRwEchc1ZjbDy1kIWcoTRqhTiamRdiSFaUR3diXISgn1u7dh+GpHS2PDK8Yi7mjIC0K43Pkk2pUoZkS2zEWUiulzqdcCBQhbfRtlaEZjzIf0/BnEi0bCeSvWtmZL3RmzqanbvRd4N7kpSpfofFbV+rayElOjqDcTrFsEyxsmPBW1tnlmvCex1UZ1gzXTbKRGZePzLCaxduOpapjhvSsneITEiqtI9QR2ntuTFERJCrXL3Rgk3HqkCrXE6UoxquU3R6ll2Ia5O4iUCvRpOmoEa2nGjudmb/aICTL47uTFuhbBbTrES6ahpolUnCXTK9knSGuF6UvkkuT1mulLXRJ5SusrrRs1mQmVSPlrLRZyJXt5VmQm6ZvDC/SXVeV06MbRk7ZEaumXtZZkukTIpcXWDbYoamqFOooI2Cgi+6PovMeBeSsSo0dmvxRW57SoP/vFFbqXHDbLfRoyaPX4WXhSdRX73Ruy5/rLfRX06Ij7jRPZaXR4nrl5V9vzdIqFdnlVV0rZFLWT7Sx2C0gjLPb5O+jIi/b5l4ooWVaS/trY9ofUS6ZBWHoGjtJJXGvy+PjVhJOIrAlYF1exOZg3LKaLzRRrPReWP2ypLQcGDRdimXfFm2jxfPRYr0uJdgab7RglWKkC9sq2DnrSijtkeqjBb9U45SXWPfjjXgq1OSWVagb2bOPrXRl4a9mXSJPD5SdbrRpiO1lkGlYlFQto1xqLnRvTJhqSDexWOyaonGKJecgUS+tnuCX3STeLbRc4DzmFqTgh+TcDLKc3uZTFTUl7TRXFdcVod+O5DqbxPKjmfLqkvKtEGhhiXNgI6PaxPEhTG/Y2bwhUW6Rk+WiWCcOmSuhoxVpLLReXqTvJFydbPRjHUgk2fgQZCYoo56VmP/SH//XkKrskezoSK/u22Ob1xwQDiagGLya31JRrnRhk3CqbHRVSyvh3c6T5g6W1BIjSlUgYDxPojpfJaxQpaMpiGSdxm1k1Y6jpObszVQQWBbs5RakLrRcFo4O4Tug41jliVQcBszdWS+OrfRRVqSPkQzWR4tRVKHRWCVtD54oEqvcX/zgHDcsIWJiBPWTGDcalhHObzRtrjRb4fXOkXTXLnRqUKrVTG6chPGq3+GuHZoay3PlRTZQzpsVje8Z1tas5Epa3qgkn5iUXiYfG/wxFmuenLKQWhQm77RbVMxbYzSk4WzfiZAdUbWOjimin1ulSF6ZYq8m2L0pTh5Q06GpViHwZS4kEvQhyrScmr/dW3yp4t9i16ZozuGpijmXzTSvkA7RbbRnkKiYlyGn2XwVY9XRz5pdD2kYFXPUjqie4P9dpCqonZkmZOFvlsiSV7MbnDKdiNEq2XqsWC9SEmTqJZCeIHsSI2To3q6SVGcjkO3g1ieYUWhfZmagBVoa2LQSGHefZHXqSXpQbHRU5RFTDWfgrjRWDzLem7yiIDmW2X6jGnDeHSCs129vo15tHSDU7LRo02gPoziR4uEmUyxTly4a2ycezO9Ylg1pJVZkJHLaDTWYLHRn4mXoB6wbjrLsG+YdFxdj3U3tV+wfI6HXLPRgFz0hV63Xyp/jEvZXrvRQWZ3oixNWzjXamnBrYeGp7HRihXERGhKoHyLhnOiiFZaRzs/R73RgCGalZPNZX1dm4itlSzZxZmmihtktbrReZCnXX2WZTD5c3Usg2X2hmb+x4/hsTpxrXCsRkSBjlJQdSCbkHGZtJhXtSh7kkCpabrRimS9MIv4pS1FfkfPYiSHGY7xtYNHiD28r2zDUYCXnjiNojEgVllLuj9KqzlknR94uY+ATUOkQLjRTkqhcFCbplXGiXNIgpCwZCLNa7PRkVFPdJiMRHF/izbKdBmFYDjJn3VkllM/VpRcZ5ZbXhzHULXRp7fRolpeslObii12k5hkjTO2zIr/l4msrSF7TXKCVplgki1PU1Rbnih9XoGqiGzgZFtkyIKov1IlVYCKM4Xrnm3iam+rfn1uo2LwmLHRZE9wPWeffTysmxp8WHWOrHOgao/mpkufYirQpZkvxIClm3p1mSO1kH+MgIV9h3p1vZR7aD+2cDyyo2nsZXRptmGrcFJfej2rk1yuniK8cC23llqiPFY1m314XCmUM5Pvml6eiFhsV1RrY1NjPy3SwZLXUbPRvGJDj0CmgSiVrbnRyFm1d41dOIv/ZRx1hIqmVY1suG6MfzDOdmCoW0SwtbLRdLbRm3htgTSisihKtb7RsCHIbVVugDnBjB6qnnKVwjZkYIluxGarWoiGd5bIYo+AXm/BmDF0SXpld0CnZntsO1iZS0GHonlayozEeXg/kGXUrWjdwVYxnYGngrrRPV2Inr7Rg7bRhzawXT6+SCrDTS6RR5C8UiGnfyNcqSLOcIS6cyZifnp7PVAoqIiMe0nEZEO1YFpdWy3SRXNggrPRbErHnSp8nWrmL4bsapHyVHyCln40s7zRk3CFty4yMJPnR2jmWJBvZpCmYWLZoz+xfCAud0jFoihXkT2rTTh7dZPCqUawVG63NpP9M4zUf5LUv2ZRj42WaBZsQEw9XrfRvXCDSyu3hxa/RoTceL/Rp16fpFKPfHlOoS9Ps0usbbXRiFubVVeTqLXRmTN5Umf0pjuDsJAicl6WjBiPqFFILpWhUVZ4snJ6mjWRrDRJZyaVeob/sDUrX5NWoYHAW3p/p7PRkhfuWF/eT32bkCs3SZSThUvZUEW4j73RhBqQQ1ZtvSyfV4WKfhyLekzESYf4ZE2qmouRd2X/bFpthGrxUjJnbntllxR/cRWhb3ZRqoKXo0iyiVJ7uUN2wYSGYl+PYnZdhyBhdBWwSyXoiYmxeUO0SoxojXG5fCdWUCdneSypWmDbkzjIw0YwtIoijhS7XRiOhiyaambjrFpaQYr7xZOxtrbRoTh7LYfBfx4itDEirotWjx/ifWH9alQ5rYOfq4WPb2v/u32Ve1aIbrbRa4SrQZmAnyWSrjIfiZXGphvVQjKGVoKDUke3Q2tHUJZclmjjOrnRQkRhPTxigRdsdmjtnLnRUbvRXLHRdE9/VZdoYTvNwJikqGPvfDbHRTONuzseX45lPWWOfm3wXkijjC9ua7zRjpaylDSslLPRL5e8lkfBQFYjkjuyRF1gQlBvZoesZiiqV2HSk1pEwZaudrHRkrLRdnxjph2WeYxfw4/Jg73Rcoecv0RIcheDqki8djLtoZFkRLLRsmu8pZBsdIxpwlFHuodpomCfrCWyaSikW157XJJ0YTHNtUSpx12TvSq2gkfUTmj2gYuSaU6XOjaVQTZyVL7RSDgxWWjoWYGcRLjRZo29qyOUH4z4wTGYfndVQoH1jFtBh31LX7PRYjXLb4m9QSzFWUusmDzBbE+FWUG5qL/RR02WUlpwcXtWembufoqjc5WraUKpdl6dtCSUZlR/tnJzZX+Nlk9LlReHbW3/Jo/hmBx8mh5qWlOCfFGxRUuNeDvAX3pvOV2OhHR4RIzEVFE/jYSmv11Ud1dvQlRdvYpmYX+QmjiWm468byU2VR4xfEGqr3uOuHRob4FQZHhcUGDrv2GEP2y6W2/FbD+hqR2ilS9wpkSyS1ivdhLBbZHng36Jl2CHsICWQF5keSBWpEGlilCEjhy9vn+UkHmPXnaaZ5R8bkO7srHRWTrjmrXRfRdjq5VaYZhZhRfPPJH4K5OQnFJjrFEqdBvWV2rVQzSJOFnBu11ObLnRZGPjO5PTTlahwWiOdTDkxFd9l3Gxjr/RXr7RokS1jkzWQofnpnexmVdgXI92Mo+jeLjRXJZeVUu0gpmIZB89sYg0lzacV0WpfWT1mn53NZmkby/Sj3JNiTnehBWLXSaUQ0loqzZWRC7BTimsa4BWP5KeZ77Rgja9PLTRazHiVSNegm70fVOiTmX4gXt7fLbRq1WerrjRJJigSbzRtzUpio+6UC26VLTRpLHRlESyYrLRulZuqZBpoSB5QmKKkF+eeByWTDyft1yGUIpYObXRs7fR";
+// ---------- Drone show: your photo, drawn by up to 36,000 drones ----------
+// drones.bin holds one entry per drone: where it sits in the portrait (x, y) and its
+// colour, taken from Bidhan's photo. The graphics chip (WebGL) moves them all at once:
+// a carpet of drones lifts off, gathers into a spinning sphere, then flies into the portrait.
 (function droneShow() {
   const canvas = document.getElementById("drones");
   const stage = document.getElementById("stage");
   const hero = document.getElementById("home");
   const replay = document.getElementById("replay");
-  const ctx = canvas.getContext("2d");
-  const Y_MAX = 1.45;                       // the portrait is 1.45 times taller than wide
+  const photo = stage.querySelector(".stage-photo");
+  const Y_MAX = 1.25;          // portrait coordinates: width 1, height up to 1.25
+  const SPACING = 0.00374;     // gap between drones in the full portrait, as a share of its width
+  const DONE = 8.6;            // seconds until every drone is in place
+  const small = Math.min(window.innerWidth, screen.width || 9999) < 760 || matchMedia("(pointer: coarse)").matches;
 
-  // Unpack the drone spots
-  const raw = atob(DRONE_POINTS);
-  const drones = [];
-  const N = raw.length / 3;
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  for (let i = 0; i < N; i++) {
-    const fx = raw.charCodeAt(i * 3) / 255, fy = raw.charCodeAt(i * 3 + 1) / 255 * Y_MAX, b = raw.charCodeAt(i * 3 + 2) / 255;
-    const sy = 1 - (i / (N - 1)) * 2, sr = Math.sqrt(1 - sy * sy);   // a point on a sphere (Fibonacci spiral)
-    drones.push({
-      fx, fy, b,
-      sx: Math.cos(i * golden) * sr, sy, sz: Math.sin(i * golden) * sr,
-      gx: Math.random() * 2.4 - 0.7, gy: Math.random(),             // launch spot on the ground
-      wx: gauss() * 0.55, wy: gauss() * 0.42,                        // spot in the swarm
-      launch: Math.random() * 0.9,                                   // takeoff delay
-      toSphere: 2.6 + Math.random() * 0.4,
-      toFace: 5.4 + (fy / Y_MAX) * 0.9 + Math.random() * 0.25,       // the face draws from top to bottom
-      tw: Math.random() * 6.28, ox: 0, oy: 0,
+  function showPhotoInstead() { canvas.remove(); replay.remove(); photo.hidden = false; }
+
+  const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
+  if (!gl) return showPhotoInstead();
+
+  const VERT = `
+    attribute vec2 aFace; attribute vec3 aColor; attribute vec3 aSphere; attribute vec4 aSeed;
+    uniform float uTime, uDpr, uDot, uLive;
+    uniform vec2 uRes, uPointer;
+    uniform vec3 uBox;
+    varying vec3 vColor; varying float vAlpha;
+    float ease(float k) { k = clamp(k, 0.0, 1.0); return k < 0.5 ? 4.0 * k * k * k : 1.0 - pow(-2.0 * k + 2.0, 3.0) / 2.0; }
+    void main() {
+      float t = uTime;
+      // 1. on the ground: a carpet of lit drones just below the portrait (back rows sit higher)
+      vec2 ground = vec2(uBox.x + uBox.z * (0.47 + (aSeed.x - 0.5) * 1.3), uBox.y + uBox.z * (1.26 - aSeed.y * 0.24));
+      // 2. take off upward into a cloud around the portrait, front rows first
+      vec2 air = ground - vec2((aSeed.z - 0.5) * uBox.z * 0.35, uBox.z * (0.3 + 0.75 * aSeed.w));
+      float k1 = ease((t - (aSeed.y * 1.15 + aSeed.z * 0.35)) / 1.3);
+      // 3. a tilted sphere that spins around the portrait spot
+      float a = t * 0.8, ca = cos(a), sa = sin(a);
+      vec3 p = vec3(aSphere.x * ca + aSphere.z * sa, aSphere.y, -aSphere.x * sa + aSphere.z * ca);
+      p = vec3(p.x, p.y * 0.94 - p.z * 0.34, p.y * 0.34 + p.z * 0.94);
+      vec2 sphere = vec2(uBox.x + uBox.z * 0.47, uBox.y + uBox.z * 0.5) + p.xy * uBox.z * 0.5;
+      float depth = (p.z + 1.0) * 0.5;
+      float k2 = ease((t - (2.7 + aSeed.z * 0.5)) / 1.6);
+      // 4. into the portrait, drawn from the top down
+      vec2 face = uBox.xy + aFace * uBox.z;
+      float k3 = ease((t - (5.3 + aFace.y / ${Y_MAX.toFixed(2)} * 0.9 + aSeed.w * 0.3)) / 1.9);
+      // once finished: drones drift a touch and dodge the cursor
+      float settled = clamp((t - ${DONE.toFixed(1)}) / 0.6, 0.0, 1.0) * uLive;
+      vec2 away = face - uPointer; float dist = length(away) + 0.001;
+      face += away / dist * (1.0 - smoothstep(0.0, 90.0, dist)) * 30.0 * settled;
+      face += vec2(sin(t * 1.1 + aSeed.z * 40.0), cos(t * 0.9 + aSeed.w * 40.0)) * 0.35 * settled;
+      vec2 pos = mix(mix(mix(ground, air, k1), sphere, k2), face, k3);
+      // warm white while flying, the photo's colour once in place
+      float inSphere = k2 * (1.0 - k3);
+      float flicker = 0.75 + 0.25 * sin(t * 7.0 + aSeed.w * 90.0);
+      vColor = mix(vec3(1.0, 0.92, 0.8) * mix(0.95, 0.45 + 0.6 * depth, inSphere), aColor, k3);
+      vAlpha = mix(0.4 * flicker, 0.85, k1);                         // dim, twinkling lights on the ground
+      vAlpha = mix(vAlpha, 0.15 + 0.85 * depth, inSphere);             // the far side of the sphere is fainter
+      vAlpha = mix(vAlpha, mix(1.0, 0.9 + 0.1 * sin(t * 2.4 + aSeed.z * 60.0), settled), k3);
+      gl_Position = vec4(pos.x / uRes.x * 2.0 - 1.0, 1.0 - pos.y / uRes.y * 2.0, 0.0, 1.0);
+      gl_PointSize = max(1.0, uDot * uDpr * mix(mix(0.4, 0.5, k1), 1.0, k3) * mix(1.0, 0.45 + 0.75 * depth, inSphere));
+    }`;
+  const FRAG = `
+    precision mediump float;
+    varying vec3 vColor; varying float vAlpha;
+    void main() {
+      float r = length(gl_PointCoord - 0.5) * 2.0;
+      float a = (1.0 - smoothstep(0.6, 1.0, r)) * vAlpha;
+      if (a <= 0.0) discard;
+      gl_FragColor = vec4(vColor * a, a);
+    }`;
+
+  function shader(type, src) {
+    const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+    return sh;
+  }
+  let prog;
+  try {
+    prog = gl.createProgram();
+    gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  } catch (e) { return showPhotoInstead(); }
+  gl.useProgram(prog);
+  const U = {};
+  ["uTime", "uDpr", "uDot", "uLive", "uRes", "uPointer", "uBox"].forEach(n => { U[n] = gl.getUniformLocation(prog, n); });
+
+  let count = 0, start = 0, running = false, visible = true, dotScale = 1;
+  let W = 0, H = 0, dpr = 1, box = [0, 0, 1];
+  const pointer = { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4 };
+
+  fetch("drones.bin").then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(buf => {
+    const total = buf.byteLength / 8;
+    count = total;                                         // every drone, phones too
+    dotScale = Math.sqrt(total / count);
+    const view = new DataView(buf), data = new Float32Array(count * 12);
+    const cols = Math.ceil(Math.sqrt(count * 7)), rows = Math.ceil(count / cols);
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < count; i++) {
+      const o = i * 8, k = i * 12;
+      data[k] = view.getUint16(o, true) / 65535;                       // portrait x
+      data[k + 1] = view.getUint16(o + 2, true) / 65535 * Y_MAX;       // portrait y
+      data[k + 2] = view.getUint8(o + 4) / 255;                        // colour
+      data[k + 3] = view.getUint8(o + 5) / 255;
+      data[k + 4] = view.getUint8(o + 6) / 255;
+      const sy = 1 - (i / (count - 1)) * 2, sr = Math.sqrt(1 - sy * sy);  // spot on the sphere
+      data[k + 5] = Math.cos(i * golden) * sr; data[k + 6] = sy; data[k + 7] = Math.sin(i * golden) * sr;
+      data[k + 8] = ((i % cols) + Math.random() * 0.6) / cols;          // spot on the ground
+      data[k + 9] = (Math.floor(i / cols) + Math.random() * 0.6) / rows;
+      data[k + 10] = Math.random(); data[k + 11] = Math.random();
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    [["aFace", 2, 0], ["aColor", 3, 2], ["aSphere", 3, 5], ["aSeed", 4, 8]].forEach(([name, size, offset]) => {
+      const loc = gl.getAttribLocation(prog, name);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 48, offset * 4);
     });
-  }
-  function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; }
-  const ease = k => (k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
-  const DONE = 8.6;                                                  // seconds until the portrait is finished
-
-  // A soft glowing dot, drawn once and reused (warm for bright spots, cool for dim ones)
-  function sprite(r, g, b) {
-    const c = document.createElement("canvas"); c.width = c.height = 64;
-    const x = c.getContext("2d"), grad = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-    grad.addColorStop(0, "rgba(255,255,255,1)");
-    grad.addColorStop(0.2, `rgba(${r},${g},${b},1)`);
-    grad.addColorStop(0.42, `rgba(${r},${g},${b},.22)`);
-    grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
-    x.fillStyle = grad; x.fillRect(0, 0, 64, 64);
-    return c;
-  }
-  const WARM = sprite(255, 214, 150), COOL = sprite(124, 207, 219);
-
-  let W = 0, H = 0, dpr = 1, box = { x: 0, y: 0, w: 1 }, start = performance.now(), running = false, visible = true;
-  const pointer = { x: -1e4, y: -1e4 };
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    resize();
+    start = performance.now();
+    if (reduceMotion) { replay.remove(); draw(DONE + 2); } else run();
+  }).catch(showPhotoInstead);
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     const c = canvas.getBoundingClientRect(), st = stage.getBoundingClientRect();
     W = c.width; H = c.height;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    box = { x: st.left - c.left, y: st.top - c.top, w: st.width };
-    if (reduceMotion) draw(DONE + 1);
-  }
-
-  // Where drone d is at time t (seconds since the show started)
-  function place(d, t) {
-    const cx = box.x + box.w * 0.5, cy = box.y + box.w * 0.55, R = box.w * 0.46;
-    const ground = { x: box.x + d.gx * box.w, y: H + 12 + d.gy * 40, b: 0.55 };
-    const swarm = { x: cx + d.wx * box.w + Math.sin(t * 1.7 + d.tw) * 6, y: cy + d.wy * box.w + Math.cos(t * 1.3 + d.tw) * 6, b: 0.6 };
-    const a = t * 0.9, rx = d.sx * Math.cos(a) + d.sz * Math.sin(a), rz = -d.sx * Math.sin(a) + d.sz * Math.cos(a);
-    const sphere = { x: cx + rx * R, y: cy + d.sy * R, b: 0.35 + 0.55 * (rz + 1) / 2 };
-    const float = Math.sin(t * 1.2 + d.tw) * 0.7;
-    const face = { x: box.x + d.fx * box.w + d.ox + float, y: box.y + d.fy * box.w + d.oy, b: d.b };
-    const mix = (p, q, k) => ({ x: p.x + (q.x - p.x) * k, y: p.y + (q.y - p.y) * k, b: p.b + (q.b - p.b) * k });
-    if (t < d.launch) return ground;
-    if (t < d.launch + 1.6) return mix(ground, swarm, ease((t - d.launch) / 1.6));
-    if (t < d.toSphere) return swarm;
-    if (t < d.toSphere + 1.5) return mix(swarm, sphere, ease((t - d.toSphere) / 1.5));
-    if (t < d.toFace) return sphere;
-    if (t < d.toFace + 1.8) return mix(sphere, face, ease((t - d.toFace) / 1.8));
-    return face;
+    box = [st.left - c.left, st.top - c.top, st.width];
+    if (reduceMotion && count) draw(DONE + 2);
   }
 
   function draw(t) {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    ctx.globalCompositeOperation = "lighter";
-    const settled = t > DONE;
-    const dot = box.w * 0.0135;                              // dot size follows the portrait size
-    for (const d of drones) {
-      if (settled && !reduceMotion) {                        // drones dodge the cursor, then drift back
-        const hx = box.x + d.fx * box.w, hy = box.y + d.fy * box.w;
-        const dx = hx - pointer.x, dy = hy - pointer.y, dist = Math.hypot(dx, dy);
-        const push = dist < 70 ? (70 - dist) / 70 : 0;
-        d.ox += ((push ? dx / dist * push * 26 : 0) - d.ox) * 0.12;
-        d.oy += ((push ? dy / dist * push * 26 : 0) - d.oy) * 0.12;
-      }
-      const p = place(d, t);
-      const twinkle = reduceMotion ? 1 : 0.82 + 0.18 * Math.sin(t * 2.6 + d.tw * 3);
-      const b = Math.max(0.05, p.b) * twinkle;
-      const size = dot * (1.2 + 2.1 * b);
-      ctx.globalAlpha = 0.1 + 0.9 * Math.pow(b, 1.3);
-      ctx.drawImage(b > 0.42 ? WARM : COOL, p.x - size / 2, p.y - size / 2, size, size);
-    }
-    ctx.globalAlpha = 1;
-    if (t > DONE - 0.5) replay.classList.add("show");
+    pointer.x += (pointer.tx - pointer.x) * 0.2; pointer.y += (pointer.ty - pointer.y) * 0.2;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(U.uTime, t);
+    gl.uniform1f(U.uDpr, dpr);
+    gl.uniform1f(U.uDot, box[2] * SPACING * 2.3 * dotScale);
+    gl.uniform1f(U.uLive, reduceMotion ? 0 : 1);
+    gl.uniform2f(U.uRes, W, H);
+    gl.uniform2f(U.uPointer, pointer.x, pointer.y);
+    gl.uniform3f(U.uBox, box[0], box[1], box[2]);
+    gl.drawArrays(gl.POINTS, 0, count);
+    if (t > DONE - 0.4) replay.classList.add("show");
   }
-
   function loop(now) {
     if (!visible) { running = false; return; }
     draw((now - start) / 1000);
     requestAnimationFrame(loop);
   }
-  function run() { if (!running && !reduceMotion) { running = true; requestAnimationFrame(loop); } }
+  function run() { if (!running && count && !reduceMotion) { running = true; requestAnimationFrame(loop); } }
 
-  replay.addEventListener("click", () => {
-    replay.classList.remove("show");
-    drones.forEach(d => { d.ox = d.oy = 0; });
-    start = performance.now(); run();
-  });
+  replay.addEventListener("click", () => { replay.classList.remove("show"); start = performance.now(); run(); });
   hero.addEventListener("pointermove", e => {
     const c = canvas.getBoundingClientRect();
-    pointer.x = e.clientX - c.left; pointer.y = e.clientY - c.top;
+    pointer.tx = e.clientX - c.left; pointer.ty = e.clientY - c.top;
+    if (pointer.x < -1e3) { pointer.x = pointer.tx; pointer.y = pointer.ty; }
   });
-  hero.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; });
+  hero.addEventListener("pointerleave", () => { pointer.tx = pointer.ty = -1e4; });
   window.addEventListener("resize", resize);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) run(); }).observe(hero);
   document.addEventListener("visibilitychange", () => { visible = !document.hidden; if (visible) run(); });
-
-  resize();
-  if (reduceMotion) { replay.remove(); draw(DONE + 1); } else run();
 })();
 
 // ---------- The cursor lights up the contour map ----------
