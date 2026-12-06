@@ -725,6 +725,7 @@ const GITHUB = "https://github.com/bidhanadhikari8119";
 // ---------- Projects ----------
 // featured: true shows it as a big card at the top
 // image is optional: a screenshot shown instead of the drawing (put the file next to index.html)
+// imageLink is where a click on the screenshot goes (defaults to the full-size picture); imageNote is an optional line under it
 // kicker is optional; it defaults to "Featured project"
 // vision is optional: a one-line vision shown under the featured title
 // linkText is optional; it defaults to "View on GitHub"
@@ -744,6 +745,10 @@ const PROJECTS = [
     tools: ["React", "Cloudflare", "SEO"],
     link: "https://nepalscape.com",
     linkText: "Visit nepalscape.com",
+    image: "nepalscape-home.webp",
+    imageSize: [1873, 927],
+    imageAlt: "NepalScape home page: Everest above the clouds, the line From the top of the world to the jungle floor, and an Ask anything about Nepal search box",
+    imageLink: "https://nepalscape.com",
   },
   {
     featured: true,
@@ -759,6 +764,8 @@ const PROJECTS = [
     tools: ["Python", "pandas", "PostgreSQL", "Power BI"],
     link: "https://github.com/bidhanadhikari8119/mbta-commuter-rail-reliability",
     image: "mbta-dashboard.webp",
+    imageSize: [1639, 937],
+    imageNote: "Click the dashboard to see it full size.",
     imageAlt: "Power BI dashboard of MBTA commuter rail reliability from 2016 to 2026: on-time trends, late trains against cancellations, worst months and worst lines",
   },
   {
@@ -894,7 +901,7 @@ const readoutList = results => `<ul class="readouts">${results.map(([v, l]) => `
 document.getElementById("feature").innerHTML = PROJECTS.filter(p => p.featured).map((p, n) => `
     <article class="feature${n % 2 ? " flip" : ""}">
       ${p.image
-        ? `<div><a class="shot" href="${p.image}" target="_blank" rel="noopener" aria-label="Open the full-size dashboard"><img src="${p.image}" alt="${p.imageAlt || ""}" width="1639" height="937" loading="lazy" decoding="async"></a><p class="shot-note">Click the dashboard to see it full size.</p></div>`
+        ? `<div><a class="shot" href="${p.imageLink || p.image}" target="_blank" rel="noopener"><img src="${p.image}" alt="${p.imageAlt || ""}" width="${p.imageSize[0]}" height="${p.imageSize[1]}" loading="lazy" decoding="async"></a>${p.imageNote ? `<p class="shot-note">${p.imageNote}</p>` : ""}</div>`
         : `<a class="shot" href="${p.link}" target="_blank" rel="noopener" aria-label="${p.title}">${FEATURE_ART}</a>`}
       <div>
         <p class="kicker">${p.kicker || "Featured project"}</p>
