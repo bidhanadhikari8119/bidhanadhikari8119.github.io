@@ -25,7 +25,7 @@
  "address": {"@type": "PostalAddress", "addressLocality": "Boston", "addressRegion": "MA", "addressCountry": "US"},
  "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Worcester Polytechnic Institute"}, {"@type": "CollegeOrUniversity", "name": "Tribhuvan University"}],
  "sameAs": ["https://www.linkedin.com/in/bidhan-adhikari-a67582269", "https://github.com/bidhanadhikari8119", "https://orcid.org/0009-0000-0773-7476"],
- "knowsAbout": ["SQL", "Python", "Excel", "Power BI", "Tableau", "Machine learning", "Financial analysis"]}
+ "knowsAbout": ["SQL", "PostgreSQL", "Python", "Excel", "Power BI", "Tableau", "Machine learning", "Financial analysis"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -283,6 +283,12 @@
   .feature .shot { display: block; border-radius: 12px; overflow: hidden; transition: transform .3s; }
   .feature .shot:hover { transform: translateY(-4px) rotate(-.4deg); }
   .feature .shot svg { display: block; width: 100%; height: auto; }
+  .feature .shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(157, 176, 197, .25); }
+  .shot-note { margin: .55rem 0 0; font-size: .78rem; color: var(--mist-2); }
+  @media (min-width: 860px) {
+    .feature.flip { grid-template-columns: 1fr 1.1fr; }
+    .feature.flip > :first-child { order: 2; }
+  }
   .kicker { margin: 0 0 .35rem; font-size: .85rem; font-weight: 600; color: var(--glacier); }
   .feature h3 { margin: 0 0 .7rem; color: var(--snow); font: 600 clamp(1.6rem, 3vw, 2.1rem)/1.1 var(--display); }
   .feature h3 a { text-decoration: none; }
@@ -717,7 +723,9 @@
 const GITHUB = "https://github.com/bidhanadhikari8119";
 
 // ---------- Projects ----------
-// featured: true shows it as the big card at the top (use it for one project)
+// featured: true shows it as a big card at the top
+// image is optional: a screenshot shown instead of the drawing (put the file next to index.html)
+// kicker is optional; it defaults to "Featured project"
 // vision is optional: a one-line vision shown under the featured title
 // linkText is optional; it defaults to "View on GitHub"
 const PROJECTS = [
@@ -736,6 +744,22 @@ const PROJECTS = [
     tools: ["React", "Cloudflare", "SEO"],
     link: "https://nepalscape.com",
     linkText: "Visit nepalscape.com",
+  },
+  {
+    featured: true,
+    kicker: "Analytics project",
+    title: "MBTA commuter rail reliability",
+    summary: "I rode the commuter rail to WPI and my train was late a lot. So I asked two things: is it getting worse, and which lines should the MBTA fix first? Ten years of the MBTA's own data, from 2016 to 2026.",
+    results: [
+      ["111,129", "daily records cleaned and analyzed"],
+      ["86.1%", "rush-hour trains on time in 2026, down from 91.5% in 2023"],
+      ["83.4%", "on time on the Franklin line, the worst at rush hour"],
+    ],
+    detail: "Late trains, not cancellations, cause the drop: late trains went from 8.3% to 13.3% of rush hour, while cancellations stayed under 0.6%. October and November are worse than winter. My advice: fix Franklin and Providence/Stoughton first, and get ready before October.",
+    tools: ["Python", "pandas", "PostgreSQL", "Power BI"],
+    link: "https://github.com/bidhanadhikari8119/mbta-commuter-rail-reliability",
+    image: "mbta-dashboard.webp",
+    imageAlt: "Power BI dashboard of MBTA commuter rail reliability from 2016 to 2026: on-time trends, late trains against cancellations, worst months and worst lines",
   },
   {
     title: "NYC real estate price prediction",
@@ -867,23 +891,22 @@ const tagList = (tools, cls = "tags") => `<ul class="${cls}">${tools.map(t => `<
 const readoutList = results => `<ul class="readouts">${results.map(([v, l]) => `<li><b>${v}</b><span>${l}</span></li>`).join("")}</ul>`;
 
 // ---------- Projects ----------
-const featured = PROJECTS.find(p => p.featured);
-if (featured) {
-  document.getElementById("feature").innerHTML = `
-    <article class="feature">
-      <a class="shot" href="${featured.link}" target="_blank" rel="noopener" aria-label="${featured.title}">${FEATURE_ART}</a>
+document.getElementById("feature").innerHTML = PROJECTS.filter(p => p.featured).map((p, n) => `
+    <article class="feature${n % 2 ? " flip" : ""}">
+      ${p.image
+        ? `<div><a class="shot" href="${p.image}" target="_blank" rel="noopener" aria-label="Open the full-size dashboard"><img src="${p.image}" alt="${p.imageAlt || ""}" width="1639" height="937" loading="lazy" decoding="async"></a><p class="shot-note">Click the dashboard to see it full size.</p></div>`
+        : `<a class="shot" href="${p.link}" target="_blank" rel="noopener" aria-label="${p.title}">${FEATURE_ART}</a>`}
       <div>
-        <p class="kicker">Featured project</p>
-        <h3><a href="${featured.link}" target="_blank" rel="noopener">${featured.title}</a>${featured.badge ? `<span class="badge">${featured.badge}</span>` : ""}</h3>
-        ${featured.vision ? `<p class="vision">${featured.vision}</p>` : ""}
-        <p>${featured.summary}</p>
-        ${readoutList(featured.results)}
-        <p>${featured.detail}</p>
-        ${tagList(featured.tools)}
-        <p style="margin-top:1.2rem"><a class="ext" href="${featured.link}" target="_blank" rel="noopener">${featured.linkText || "View on GitHub"} ${ARROW}</a></p>
+        <p class="kicker">${p.kicker || "Featured project"}</p>
+        <h3><a href="${p.link}" target="_blank" rel="noopener">${p.title}</a>${p.badge ? `<span class="badge">${p.badge}</span>` : ""}</h3>
+        ${p.vision ? `<p class="vision">${p.vision}</p>` : ""}
+        <p>${p.summary}</p>
+        ${readoutList(p.results)}
+        <p>${p.detail}</p>
+        ${tagList(p.tools)}
+        <p style="margin-top:1.2rem"><a class="ext" href="${p.link}" target="_blank" rel="noopener">${p.linkText || "View on GitHub"} ${ARROW}</a></p>
       </div>
-    </article>`;
-}
+    </article>`).join("");
 document.getElementById("project-cards").innerHTML = PROJECTS.filter(p => !p.featured).map(p => `
   <article class="card">
     <div class="card-top">${FOLDER}${p.link ? `<a href="${p.link}" target="_blank" rel="noopener" aria-label="${p.linkText || "View on GitHub"}">${GH_ICON}</a>` : `<span class="soon">Code coming soon</span>`}</div>
