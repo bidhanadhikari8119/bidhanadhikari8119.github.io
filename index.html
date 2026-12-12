@@ -837,7 +837,17 @@ const RESEARCH = [
 //    tools: ["SQL", "Power BI"],
 //    link: "https://github.com/bidhanadhikari8119/your-repo",
 //  },
+// A link that starts with / opens on this site (like a blog post); linkText adds a button under it.
 const ANALYSES = [
+  {
+    title: "Why Bitcoin fell when AI found cracks in the math",
+    date: "Dec 2026",
+    question: "Bitcoin dropped from about $60,000 to $41,000 in a few days after an NSA warning. Most headlines blamed quantum computers. I walk through what really happened, with the price data and the share of bitcoin that is exposed.",
+    finding: "AI models, not quantum computers, found the weaknesses. About 30% of bitcoin has its public key on display, and nobody is in charge of moving it to new locks. The market priced that uncertainty, not a broken Bitcoin.",
+    tools: ["Market analysis", "Crypto", "Writing"],
+    link: "/writing/why-bitcoin-fell-ai-cryptography/",
+    linkText: "Read the post",
+  },
   {
     title: "Which credit card customers will miss next month's payment?",
     date: "Nov 2026",
@@ -949,10 +959,11 @@ function renderAnalyses(tool) {
       <article class="entry">
         <time>${a.date || ""}</time>
         <div>
-          <h3>${a.link ? `<a href="${a.link}" target="_blank" rel="noopener">${a.title}</a>` : a.title}</h3>
+          <h3>${a.link ? `<a href="${a.link}"${a.link.startsWith("/") ? "" : ` target="_blank" rel="noopener"`}>${a.title}</a>` : a.title}</h3>
           <p>${a.question}</p>
           <p class="finding">${a.finding}</p>
           ${tagList(a.tools)}
+          ${a.linkText ? `<p style="margin-top:.9rem"><a class="ext" href="${a.link}">${a.linkText} ${ARROW}</a></p>` : ""}
         </div>
       </article>`).join("");
 }

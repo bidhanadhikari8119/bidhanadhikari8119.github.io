@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Bitcoin Crashed in Dec 2026: AI, NSA Quantum Warnings &amp; Exposed Supply</title>
+<meta name="description" content="Bitcoin fell from $60k to $41k after an NSA warning triggered by OpenAI and Anthropic. Here's how public-key exposure, 30% of BTC supply, and $5B in liquidations drove the drop.">
+<meta name="author" content="Bidhan Adhikari">
+<meta name="theme-color" content="#0C1A2B">
+<link rel="canonical" href="https://bidhanadhikari.com/writing/why-bitcoin-fell-ai-cryptography/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C1A2B'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='600' text-anchor='middle' fill='%23F2B65E'%3EBA%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bidhan Adhikari">
+<meta property="og:title" content="Why Bitcoin fell when AI found cracks in the math">
+<meta property="og:description" content="Bitcoin dropped from about $60,000 to $41,000 in four days. Most headlines blamed quantum computers. That isn't quite what happened.">
+<meta property="og:url" content="https://bidhanadhikari.com/writing/why-bitcoin-fell-ai-cryptography/">
+<meta property="og:image" content="https://bidhanadhikari.com/writing/why-bitcoin-fell-ai-cryptography/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Bitcoin fell when AI found cracks in the math, by Bidhan Adhikari, with a line showing Bitcoin's drop from $59,536 to a $40,864 low">
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:author" content="https://bidhanadhikari.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why Bitcoin fell when AI found cracks in the math">
+<meta name="twitter:description" content="Bitcoin dropped from about $60,000 to $41,000 in four days. Most headlines blamed quantum computers. That isn't quite what happened.">
+<meta name="twitter:image" content="https://bidhanadhikari.com/writing/why-bitcoin-fell-ai-cryptography/og.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting",
+ "headline": "Why Bitcoin fell when AI found cracks in the math",
+ "alternativeHeadline": "Why Bitcoin Crashed in Dec 2026: AI, NSA Quantum Warnings & Exposed Supply",
+ "description": "Bitcoin fell from $60k to $41k after an NSA warning triggered by OpenAI and Anthropic. How public-key exposure, 30% of BTC supply, and $5B in liquidations drove the drop.",
+ "datePublished": "2026-12-11", "dateModified": "2026-12-11",
+ "image": "https://bidhanadhikari.com/writing/why-bitcoin-fell-ai-cryptography/og.png",
+ "mainEntityOfPage": "https://bidhanadhikari.com/writing/why-bitcoin-fell-ai-cryptography/",
+ "author": {"@type": "Person", "name": "Bidhan Adhikari", "url": "https://bidhanadhikari.com/"},
+ "publisher": {"@type": "Person", "name": "Bidhan Adhikari", "url": "https://bidhanadhikari.com/"},
+ "keywords": ["Bitcoin crash December 2026", "post-quantum cryptography", "NSA quantum warning", "quantum-exposed bitcoin supply", "BIP-360", "OpenAI Anthropic cryptography"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..650;1,9..144,400&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0C1A2B; --lake: #122840; --lake-2: #163150;
+    --snow: #EAF0F6; --text: #C3CFDC; --mist: #9DB0C5; --axis: #8DA0B6; --quiet: #7F94AB;
+    --saffron: #F2B65E; --glacier: #7CCFDB;
+    --line: rgba(157, 176, 197, 0.18); --grid: rgba(157, 176, 197, 0.13);
+    --display: "Fraunces", Georgia, serif;
+    --body: "Instrument Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--ink); color: var(--text);
+    font: 400 1.08rem/1.75 var(--body); -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--snow); text-decoration-color: rgba(242, 182, 94, .6); text-underline-offset: 3px; }
+  a:hover { color: var(--saffron); }
+  ::selection { background: var(--saffron); color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--saffron); outline-offset: 3px; border-radius: 4px; }
+  strong { color: var(--snow); font-weight: 600; }
+
+  /* Top bar */
+  .top {
+    max-width: 62rem; margin: 0 auto; padding: 1.4rem clamp(1.2rem, 4vw, 2rem);
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .me { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--snow); font-weight: 600; }
+  .me img { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--saffron); object-fit: cover; }
+  .back { font-size: .95rem; color: var(--mist); text-decoration: none; }
+  .back:hover { color: var(--saffron); }
+
+  /* Article */
+  article { max-width: 44rem; margin: 0 auto; padding: 1.5rem clamp(1.2rem, 4vw, 2rem) 4rem; }
+  h1 {
+    font: 600 clamp(2.15rem, 5.4vw, 3.3rem)/1.08 var(--display); font-variation-settings: "opsz" 72;
+    color: var(--snow); margin: 1.2rem 0 1.1rem; letter-spacing: -.01em; text-wrap: balance;
+  }
+  .byline { display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; font-size: .95rem; color: var(--mist); margin-bottom: 2.4rem; }
+  .lede { font-size: 1.2rem; line-height: 1.7; color: var(--snow); }
+  h2 {
+    font: 600 1.65rem/1.25 var(--display); font-variation-settings: "opsz" 48; color: var(--snow);
+    margin: 3.2rem 0 1rem; text-wrap: balance;
+  }
+  h2 + p.kicker { font-size: 1.15rem; color: var(--snow); }
+  p { margin: 0 0 1.2rem; }
+  ul, ol { padding-left: 1.3rem; margin: 0 0 1.4rem; }
+  li { margin-bottom: .6rem; }
+  li::marker { color: var(--saffron); }
+
+  .short {
+    background: var(--lake); border: 1px solid var(--line); border-radius: 16px;
+    padding: 1.4rem 1.6rem .6rem; margin: 2.2rem 0;
+  }
+  .short h2 { margin-top: 0; font-size: 1.3rem; }
+
+  /* Tables scroll sideways on small screens instead of breaking the page */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.6rem 0 2rem; border: 1px solid var(--line); border-radius: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: .98rem; line-height: 1.55; }
+  .wide table { min-width: 34rem; }
+  th, td { text-align: left; vertical-align: top; padding: .85rem 1rem; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  thead th { color: var(--snow); font-weight: 600; background: rgba(18, 40, 64, .8); }
+  tbody th { color: var(--snow); font-weight: 600; white-space: nowrap; }
+  .scroll-hint { display: none; font-size: .85rem; color: var(--quiet); margin: -1.4rem 0 1.8rem; }
+  @media (max-width: 600px) { .wide + .scroll-hint { display: block; } }
+
+  /* Charts */
+  figure { margin: 2rem 0 2.4rem; background: var(--lake); border: 1px solid var(--line); border-radius: 16px; padding: 1.3rem 1.3rem 1rem; }
+  figure h3 { font: 600 1.12rem/1.35 var(--body); color: var(--snow); margin: 0 0 .2rem; }
+  figure .sub { font-size: .92rem; color: var(--mist); margin: 0 0 .8rem; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; overflow: visible; }
+  .chart svg text { font-family: var(--body); }
+  figcaption { font-size: .85rem; line-height: 1.55; color: var(--quiet); margin-top: .8rem; }
+  details { margin-top: .7rem; font-size: .92rem; }
+  summary { cursor: pointer; color: var(--mist); }
+  summary:hover { color: var(--snow); }
+  details table { margin-top: .6rem; font-size: .9rem; }
+  details td, details th { padding: .45rem .7rem; }
+  details td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tip {
+    position: absolute; pointer-events: none; z-index: 3; min-width: 8rem;
+    background: #0A1624; border: 1px solid rgba(157, 176, 197, .3); border-radius: 10px;
+    padding: .5rem .7rem; font-size: .85rem; line-height: 1.4; color: var(--mist);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .35); opacity: 0; transition: opacity .12s;
+  }
+  .tip.on { opacity: 1; }
+  .tip b { display: block; color: var(--snow); font-size: 1rem; font-weight: 600; }
+  .tip .key { display: inline-block; width: 12px; height: 2px; vertical-align: middle; margin-right: .4rem; }
+  .legend { list-style: none; padding: 0; margin: .9rem 0 0; display: grid; gap: .35rem; font-size: .92rem; color: var(--mist); }
+  .legend li { margin: 0; display: flex; gap: .55rem; align-items: baseline; }
+  .legend i { flex: none; width: 12px; height: 12px; border-radius: 3px; transform: translateY(1px); }
+  .legend b { color: var(--snow); font-weight: 600; }
+
+  .note { font-size: .92rem; font-style: italic; color: var(--mist); border-top: 1px solid var(--line); padding-top: 1.4rem; margin-top: 3rem; }
+  .sources { font-size: .95rem; padding-left: 1.2rem; }
+  .sources li { margin-bottom: .5rem; }
+  .sources span { color: var(--quiet); }
+
+  .cta {
+    margin-top: 3rem; padding: 1.6rem; border-radius: 16px;
+    background: linear-gradient(140deg, rgba(22, 49, 80, .9), rgba(18, 40, 64, .5));
+    border: 1px solid rgba(124, 207, 219, .18);
+    display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; align-items: center;
+  }
+  .cta img { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--saffron); object-fit: cover; }
+  .cta p { margin: 0 0 .8rem; color: var(--snow); }
+  .cta .links { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .btn {
+    display: inline-block; padding: .55rem 1rem; border-radius: 10px; font-size: .95rem; font-weight: 600; text-decoration: none;
+    border: 1px solid rgba(242, 182, 94, .55); color: var(--saffron);
+  }
+  .btn.solid { background: var(--saffron); color: var(--ink); border-color: var(--saffron); }
+  .btn:hover { background: var(--saffron); color: var(--ink); }
+  @media (max-width: 520px) { .cta { grid-template-columns: 1fr; } }
+  footer { text-align: center; font-size: .85rem; color: var(--quiet); padding: 0 1rem 3rem; }
+  footer a { color: var(--mist); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tip { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="me" href="/"><img src="/avatar.jpg" alt="" width="42" height="42">Bidhan Adhikari</a>
+  <a class="back" href="/#analyses">See all my work</a>
+</header>
+
+<article>
+  <h1>Why Bitcoin fell when AI found cracks in the math</h1>
+  <div class="byline">
+    <span>By <a href="/">Bidhan Adhikari</a></span>
+    <span><time datetime="2026-12-11">December 11, 2026</time></span>
+    <span>9 min read</span>
+  </div>
+
+  <p class="lede">In the first week of December 2026, Bitcoin dropped from about $60,000 to roughly $41,000 in a matter of days. The trigger was a warning from the NSA telling America's most sensitive computer systems to move to quantum-safe encryption "immediately." Most headlines blamed quantum computers. That isn't quite what happened.</p>
+  <p>The warning traced back to something two AI companies found while testing their own models. In this post I walk through the week, the one idea you need to follow it (a padlock and a key), how close quantum computers really are, and why Bitcoin was the asset that took the hit.</p>
+
+  <section class="short" aria-labelledby="short">
+    <h2 id="short">The short version</h2>
+    <ul>
+      <li>AI models, not quantum computers, found weaknesses in some of the math behind internet encryption. The labs say it is not an immediate threat.</li>
+      <li>Breaking Bitcoin's encryption would take fewer than about 1,200 error-corrected qubits. Today's best machines have tens.</li>
+      <li>About 30% of all bitcoin has its public key visible on-chain, which is the part a future quantum computer could attack.</li>
+      <li>The real risk is coordination: Bitcoin has no one in charge to flip the switch to new locks.</li>
+    </ul>
+  </section>
+
+  <h2>What happened that week</h2>
+  <p>The whole episode played out in six days: a scare, a crash and a partial recovery.</p>
+
+  <figure aria-labelledby="price-title">
+    <h3 id="price-title">Bitcoin's daily close, Nov 30 to Dec 7, 2026</h3>
+    <p class="sub">US dollars. The dashed lines and the shaded days mark what happened.</p>
+    <div class="chart" id="price-chart" role="img" aria-label="Line chart of Bitcoin's daily closing price. It held near $59,500 through December 2, fell to $52,761 on December 3, $45,358 on December 4 and $43,018 on December 5, with an intraday low of $40,864 that day, then recovered to $46,409 on December 6 and $47,404 on December 7."></div>
+    <figcaption>Daily closes at 00:00 UTC from CoinMarketCap via Yahoo Finance; Dec 7 close from Crypto Briefing. The low is the lowest trade on Dec 5. Liquidations are across the whole crypto market, not only Bitcoin.</figcaption>
+    <details>
+      <summary>Show the numbers</summary>
+      <div class="table-wrap" style="margin:.6rem 0 0">
+        <table>
+          <thead><tr><th scope="col">Date</th><th scope="col" style="text-align:right">Close</th></tr></thead>
+          <tbody id="price-table"></tbody>
+        </table>
+      </div>
+    </details>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Date</th><th scope="col">What happened</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Dec 2</th><td>The NSA tells owners of sensitive systems to speed up the move to post-quantum encryption, citing discoveries privately reported by "frontier" AI companies. The White House cyber office, the NSA and CISA add that the threat is not immediate and widespread.</td></tr>
+        <tr><th scope="row">Dec 2–5</th><td>Bitcoin falls from near $60,000 to about $41,000. More than $5 billion of leveraged crypto bets are liquidated.</td></tr>
+        <tr><th scope="row">Dec 5</th><td>OpenAI and Anthropic confirm the reports came from them.</td></tr>
+        <tr><th scope="row">Dec 7</th><td>Bitcoin recovers to near $48,000.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>The December 5 statement is worth reading in full, because it is calmer than the headlines it produced. Researchers at both labs, testing unreleased models, had separately found weaknesses in some of the cryptography that protects the internet. They made three points: the weaknesses are not an immediate threat to the public, the new post-quantum standards are not affected, and the details are being kept private for now.</p>
+  <p>Markets, as usual, read the scary part first.</p>
+
+  <h2>The one idea you need: a padlock and a key</h2>
+  <p>Almost everything about this story makes sense once you picture a padlock and a key.</p>
+  <p>The padlock is public. You can hand copies to anyone, and anyone can use it to check things. The key is private, and only you hold it. This is public-key cryptography, and it quietly runs most of the internet: your bank, your messaging apps and your logins all rely on some version of it.</p>
+  <p>Bitcoin works the same way. Every wallet has a private key and a public key. When you send bitcoin, your private key produces a signature, and every node on the network checks that signature against your public key. That is how Bitcoin proves you own the coins without ever revealing the key itself.</p>
+  <p>The whole system rests on a single promise: <strong>you cannot work out the key just by studying the padlock.</strong></p>
+
+  <h2>Why the promise holds, and what could break it</h2>
+  <p>The promise holds because the underlying math is easy in one direction and brutally hard in the other.</p>
+  <p>Try it yourself. Multiplying 71 by 83 takes a minute with a pen: 5,893. Going backwards, starting from 5,893 and finding the two numbers that make it, is far harder. Scale that up to numbers with more than 600 digits and the forward direction still takes a computer a split second, while the reverse would take every computer on Earth longer than the age of the universe. Bitcoin uses a different flavor of this one-way math, called elliptic curve cryptography, but the principle is identical.</p>
+  <p>Quantum computers are the exception. They are not faster laptops; they use qubits, which can work with many possibilities at once and use interference to cancel out wrong answers. For most tasks that buys very little. But in 1994 the mathematician Peter Shor showed that a large enough quantum computer could run this one-way math in reverse, effectively looking at the padlock and rebuilding the key.</p>
+  <p>That result is more than thirty years old. The open question has never been whether it works, only when a quantum computer will be big enough to run it.</p>
+
+  <h2>How close are quantum computers, really?</h2>
+  <p>Closer than most people assumed a few years ago, but still more than ten times short.</p>
+  <p>Quantum hardware is noisy, so engineers bundle many fragile physical qubits into a single reliable "logical" qubit. That is the number that matters. In March 2026, Google Quantum AI estimated that breaking the encryption Bitcoin relies on would take fewer than 1,200 logical qubits and around 90 million Toffoli gates, a costly basic quantum operation. That was lower than many in the field expected.</p>
+  <p>The best publicly demonstrated machines today have tens of logical qubits: around 30 in some labs, and one has reported close to 100 in experiments. So the gap is real. What has changed is the direction of travel: each new estimate has lowered the bar, and the hardware keeps improving.</p>
+
+  <h2>Where AI comes in</h2>
+  <p>What made December 2026 different is that the weaknesses were found by AI, not by a quantum computer.</p>
+  <p>The labs did not build a quantum machine. Their models, during testing, spotted flaws in the mathematics itself. In the companies' own words, the weaknesses sit in the underlying math and have always existed; people simply hadn't found them. That is a new kind of risk, and it is worth being precise about how much we actually know.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">What we do know</th><th scope="col">What we don't know</th></tr></thead>
+      <tbody>
+        <tr><td>The labs say there is no immediate threat to the public</td><td>Which encryption systems are affected</td></tr>
+        <tr><td>The new post-quantum standards are not affected</td><td>The methods, so outside experts can't verify them yet</td></tr>
+        <tr><td>Both companies plan to move their own systems to post-quantum encryption by the first half of 2027</td><td>Whether Bitcoin's system is involved (some in the industry speculated; nothing is confirmed)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>If the threat isn't immediate, why the rush?</h2>
+  <p>Because of a strategy security people call "harvest now, decrypt later."</p>
+  <p>An attacker collects encrypted data today, even though they can't read it yet, and simply stores it. Years later, once a powerful enough computer exists, they open everything. A secret that only matters for a week is safe from this. Government secrets, medical records and long-term business plans are not, which is why governments want to switch before the danger arrives rather than after.</p>
+  <p>The encouraging part is that the replacement locks already exist. In August 2024, NIST published its first post-quantum encryption standards, built on different math that quantum computers are not known to break.</p>
+  <p>Bitcoin's problem, though, is a different one. It is not about someone reading your secrets. It is about someone spending your money.</p>
+
+  <h2>How exposed is Bitcoin?</h2>
+  <p>Roughly a third of all bitcoin has its padlock on display. Glassnode counts 6.04 million BTC, about 30% of the supply; Google's researchers count closer to 6.9 million.</p>
+  <p>To see why, go back to the padlock. In most modern Bitcoin addresses the padlock is hidden: the address is a scrambled fingerprint of the public key, a bit like a padlock sealed in an envelope, and a quantum computer can do very little with an envelope. The padlock comes out the moment you spend from that address, and it stays out if you keep reusing it. In Bitcoin's earliest years, many coins were sent straight to the padlock itself, with no envelope at all.</p>
+
+  <figure aria-labelledby="supply-title">
+    <h3 id="supply-title">Where bitcoin's padlocks are on display</h3>
+    <p class="sub">All 20.03 million BTC issued, split by whether the public key is already visible on-chain</p>
+    <div class="chart" id="supply-chart" role="img" aria-label="Segmented bar of 20.03 million bitcoin. 13.99 million, 69.8%, have a hidden public key. 6.04 million, 30.2%, have it on display: 4.12 million after spending or address reuse, and 1.92 million by design, of which about 1.1 million are believed to be Satoshi Nakamoto's."></div>
+    <ul class="legend" id="supply-legend"></ul>
+    <figcaption>Source: Glassnode, Measuring Bitcoin's Quantum-Exposed Supply (2026). "By design" is Glassnode's structural exposure of 1.92M BTC; the split of about 1.1M for Satoshi is a widely cited estimate, not part of Glassnode's data.</figcaption>
+    <details>
+      <summary>Show the numbers</summary>
+      <div class="table-wrap" style="margin:.6rem 0 0">
+        <table>
+          <thead><tr><th scope="col">Group</th><th scope="col" style="text-align:right">BTC</th><th scope="col" style="text-align:right">Share</th></tr></thead>
+          <tbody id="supply-table"></tbody>
+        </table>
+      </div>
+    </details>
+  </figure>
+
+  <p>Those envelope-free coins include, by most estimates, about 1.1 million bitcoin believed to belong to Satoshi Nakamoto, Bitcoin's pseudonymous creator. They haven't moved in more than fifteen years, and that is exactly where Bitcoin's biggest strength turns into its biggest problem.</p>
+
+  <h2>Who flips the switch?</h2>
+  <p>The hardest part of this problem isn't the math. It's that nobody is in charge.</p>
+  <p>When a bank needs better locks, someone makes the call, flips a switch, and every customer is protected at once. Bitcoin was designed so that no company, CEO or government can change it alone. That is its whole point, and it makes an upgrade like this unusually slow. Two things have to happen:</p>
+  <ol>
+    <li>The network has to agree on a new, quantum-safe type of address, a debate that can take years.</li>
+    <li>Every owner has to move their own coins to it, one wallet at a time.</li>
+  </ol>
+  <p>Most active holders will make the move. But coins whose owners lost their keys or have died, along with Satoshi's coins, cannot be moved by anyone. They will sit there with their padlocks on display.</p>
+  <p>Developers have started. In February 2026, BIP-360 was added to Bitcoin's list of improvement proposals; it describes a new address type that keeps the padlock hidden. It is still a draft, and being on the list does not mean it has been adopted. A second proposal, BIP-361, sketches a timeline: once quantum-safe addresses exist, the old types would be phased out over several years, and coins that never move would eventually be frozen.</p>
+  <p>That leaves the community with a genuinely hard choice:</p>
+
+  <div class="table-wrap wide">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Freeze coins that never move</th><th scope="col">Leave them alone</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Protects against</th><td>A thief suddenly taking a million coins</td><td>Changing the rules after the fact</td></tr>
+        <tr><th scope="row">Costs</th><td>The core promise: hold the key, own the coins</td><td>Someone with a big enough computer may one day take them</td></tr>
+        <tr><th scope="row">Supporters call it</th><td>A necessary defense</td><td>Keeping the promise</td></tr>
+        <tr><th scope="row">Critics call it</th><td>Confiscation</td><td>Leaving a known risk open</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="scroll-hint">Swipe the table sideways to see both options.</p>
+
+  <p>There is no clean answer here, and that uncertainty is exactly what markets dislike.</p>
+
+  <h2>So why did the price fall?</h2>
+  <p>Nothing was actually broken that week, and no bitcoin was stolen. What changed was the story.</p>
+  <p>A national security agency used the word "immediately." Two AI labs said they had found weaknesses but not where. And Bitcoin is the one major system where fixing the problem requires millions of people to act on their own. Put those together and the market priced in a lot of uncertainty very quickly.</p>
+  <p>Leverage did the rest. Many traders were betting with borrowed money, so as prices fell their positions were closed automatically, which pushed prices down further. More than $5 billion of those bets were wiped out across the crypto market in a few days. Once the labs and the government repeated that the threat was not immediate, fear eased and the price bounced back toward $48,000.</p>
+  <p>In other words, the market wasn't pricing a broken Bitcoin. It was pricing uncertainty about how ready Bitcoin will be when the threat does arrive.</p>
+
+  <h2>What it means for you</h2>
+  <ul>
+    <li><strong>If you don't own bitcoin:</strong> your bank, phone and apps will mostly upgrade in the background. The big tech companies already back the new standards, so you are unlikely to notice anything.</li>
+    <li><strong>If you do own bitcoin:</strong> the basics matter more now. Avoid reusing the same address, know what kind of wallet you use, and follow the upgrade debate through primary sources rather than panic posts.</li>
+  </ul>
+
+  <h2>The bigger lesson</h2>
+  <p>To me, this week was a preview of the economy after AI. AI is no longer just drafting emails and summarizing documents; it is finding flaws in the math that protects our money. That hands every bank, government and company a new line item: upgrading their locks, and doing it faster than they had planned.</p>
+  <p>Nobody knows exactly when a computer will be able to open these padlocks. But the people who build the locks are no longer waiting.</p>
+
+  <p class="note">None of this is financial advice; it is simply a way to read the news.</p>
+
+  <h2 style="margin-top:1.6rem">Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener">NSA press release on post-quantum cryptography</a> <span>Dec 2, 2026</span></li>
+    <li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/" target="_blank" rel="noopener">Joint statement from ONCD, NSA and CISA on recent advances in cryptographic and cybersecurity capabilities</a> <span>Dec 2, 2026</span></li>
+    <li><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">Joint statement from OpenAI and Anthropic on recent advances in cryptography</a> <span>Dec 5, 2026</span></li>
+    <li><a href="https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/" target="_blank" rel="noopener">Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly</a>, Google Research <span>Mar 31, 2026</span></li>
+    <li><a href="https://arxiv.org/abs/quant-ph/9508027" target="_blank" rel="noopener">Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer</a>, Peter Shor <span>1994</span></li>
+    <li><a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards" target="_blank" rel="noopener">NIST Releases First 3 Finalized Post-Quantum Encryption Standards</a> <span>Aug 13, 2024</span></li>
+    <li><a href="https://insights.glassnode.com/measuring-bitcoins-quantum-exposed-supply/" target="_blank" rel="noopener">Measuring Bitcoin's Quantum-Exposed Supply</a>, Glassnode <span>2026</span></li>
+    <li><a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" target="_blank" rel="noopener">BIP-360</a>, bitcoin/bips on GitHub</li>
+    <li>Price figures (open near $60,000, low near $41,000, more than $5 billion liquidated, back near $48,000 on Dec 7): Reuters, <a href="https://cryptobriefing.com/bitcoin-falls-below-41000-first-time-since-2024/" target="_blank" rel="noopener">Crypto Briefing</a> and Glassnode reporting, checked Dec 10, 2026. Daily closes in the chart: <a href="https://finance.yahoo.com/quote/BTC-USD/history/" target="_blank" rel="noopener">Yahoo Finance</a> and <a href="https://cryptobriefing.com/bitcoin-47404-recent-holders-underwater/" target="_blank" rel="noopener">Crypto Briefing</a>.</li>
+  </ul>
+
+  <aside class="cta" aria-label="About the author">
+    <img src="/avatar.jpg" alt="" width="64" height="64">
+    <div>
+      <p>I'm Bidhan, a data and business analyst. I write about data, markets and the mechanics behind tech headlines.</p>
+      <div class="links">
+        <a class="btn solid" href="https://www.linkedin.com/in/bidhan-adhikari-a67582269" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a class="btn" href="/#projects">See my projects and analyses</a>
+      </div>
+    </div>
+  </aside>
+</article>
+
+<footer>© 2026 Bidhan Adhikari. <a href="/">Back to bidhanadhikari.com</a></footer>
+
+<script>
+/* ---------- Data for the two charts ---------- */
+// Daily close in US dollars (00:00 UTC)
+const PRICES = [
+  ["Nov 30", 59536], ["Dec 1", 59622], ["Dec 2", 58868], ["Dec 3", 52761],
+  ["Dec 4", 45358], ["Dec 5", 43018], ["Dec 6", 46409], ["Dec 7", 47404],
+];
+const LOW = { day: 5, value: 40864 };           // lowest trade on Dec 5
+const EVENTS = [
+  { at: 2, label: "NSA warning", row: 0 },
+  { from: 2, to: 4, label: "Most liquidations", row: 1 },
+  { at: 5, label: "Labs confirm", row: 0 },
+  { at: 7, label: "Rebound", row: 1 },
+];
+// Bitcoin supply in millions of BTC (Glassnode); Satoshi's share is an estimate
+const SUPPLY = [
+  { name: "Padlock hidden", value: 13.99, color: "#338ced" },
+  { name: "On display after spending or address reuse", value: 4.12, color: "#e76624" },
+  { name: "On display by design, other coins", value: 0.82, color: "#00a888" },
+  { name: "On display by design, believed to be Satoshi's (estimate)", value: 1.10, color: "#d28e05" },
+];
+
+/* ---------- Helpers ---------- */
+const NS = "http://www.w3.org/2000/svg";
+const money = v => "$" + Math.round(v).toLocaleString("en-US");
+function el(tag, attrs, parent) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function text(parent, x, y, str, attrs) {
+  const t = el("text", Object.assign({ x, y, fill: "#8DA0B6", "font-size": 12 }, attrs), parent);
+  t.textContent = str;
+  return t;
+}
+function tipBox(chart) {
+  const t = document.createElement("div");
+  t.className = "tip";
+  chart.appendChild(t);
+  return t;
+}
+function showTip(tip, chart, x, y, value, label, color) {
+  tip.replaceChildren();
+  const b = document.createElement("b"); b.textContent = value;
+  const row = document.createElement("span");
+  if (color) { const k = document.createElement("span"); k.className = "key"; k.style.background = color; row.appendChild(k); }
+  row.appendChild(document.createTextNode(label));
+  tip.append(b, row);
+  const w = chart.clientWidth, tw = tip.offsetWidth;
+  tip.style.left = Math.max(0, Math.min(w - tw, x - tw / 2)) + "px";
+  tip.style.top = Math.max(0, y - tip.offsetHeight - 12) + "px";
+  tip.classList.add("on");
+}
+
+/* ---------- Chart 1: price line ---------- */
+function drawPrice() {
+  const box = document.getElementById("price-chart");
+  box.replaceChildren();
+  const W = box.clientWidth, narrow = W < 520;
+  const H = narrow ? 270 : 310;
+  const m = { l: 40, r: 10, t: 56, b: 30 };
+  const x = i => m.l + i * (W - m.l - m.r) / (PRICES.length - 1);
+  const lo = 38000, hi = 62000;
+  const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+  const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, "aria-hidden": "true" }, box);
+
+  // gridlines and y ticks
+  for (let v = 40000; v <= 60000; v += 5000) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "rgba(157,176,197,.13)", "stroke-width": 1 }, svg);
+    text(svg, m.l - 8, y(v) + 4, v / 1000 + "K", { "text-anchor": "end", "font-variant-numeric": "tabular-nums" });
+  }
+  // x labels
+  PRICES.forEach(([d], i) => {
+    const lab = narrow ? d.replace(/^\w+ /, "") : d;
+    text(svg, x(i), H - 8, lab, { "text-anchor": i === 0 ? "start" : "middle" });
+  });
+  // events: shaded days, dashed lines, labels in two rows
+  EVENTS.forEach(e => {
+    const ly = e.row === 0 ? 14 : 32;
+    if (e.from !== undefined) {
+      el("rect", { x: x(e.from), width: x(e.to) - x(e.from), y: m.t - 6, height: H - m.b - m.t + 6, fill: "rgba(157,176,197,.08)" }, svg);
+      text(svg, x((e.from + e.to) / 2), ly, e.label, { "text-anchor": "middle", fill: "#C3CFDC" });
+    } else {
+      el("line", { x1: x(e.at), x2: x(e.at), y1: ly + 6, y2: H - m.b, stroke: "#8DA0B6", "stroke-width": 1.5, "stroke-dasharray": "6 4", opacity: .7 }, svg);
+      const end = e.at === PRICES.length - 1;
+      text(svg, end ? W - m.r : x(e.at), ly, e.label, { "text-anchor": end ? "end" : "middle", fill: "#C3CFDC" });
+    }
+  });
+  // area wash and line
+  const pts = PRICES.map(([, v], i) => `${x(i)},${y(v)}`).join(" ");
+  el("polygon", { points: `${x(0)},${H - m.b} ${pts} ${x(PRICES.length - 1)},${H - m.b}`, fill: "rgba(242,182,94,.10)" }, svg);
+  el("polyline", { points: pts, fill: "none", stroke: "#F2B65E", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+  // the day's low on Dec 5
+  el("line", { x1: x(LOW.day), x2: x(LOW.day), y1: y(PRICES[LOW.day][1]), y2: y(LOW.value), stroke: "#8DA0B6", "stroke-width": 1 }, svg);
+  el("circle", { cx: x(LOW.day), cy: y(LOW.value), r: 4, fill: "#122840", stroke: "#C3CFDC", "stroke-width": 2 }, svg);
+  text(svg, x(LOW.day) + 9, y(LOW.value) + 4, money(LOW.value) + " low", { fill: "#C3CFDC" });
+  // start and end labels
+  text(svg, x(0) + 2, y(PRICES[0][1]) - 10, money(PRICES[0][1]), { fill: "#EAF0F6", "font-weight": 600 });
+  const last = PRICES.length - 1;
+  text(svg, x(last) - 8, y(PRICES[last][1]) - 12, money(PRICES[last][1]), { fill: "#EAF0F6", "font-weight": 600, "text-anchor": "end" });
+  el("circle", { cx: x(last), cy: y(PRICES[last][1]), r: 4, fill: "#F2B65E", stroke: "#122840", "stroke-width": 2 }, svg);
+
+  // hover: crosshair snaps to the nearest day
+  const cross = el("line", { y1: m.t - 6, y2: H - m.b, stroke: "#EAF0F6", "stroke-width": 1, opacity: 0 }, svg);
+  const dot = el("circle", { r: 5, fill: "#F2B65E", stroke: "#122840", "stroke-width": 2, opacity: 0 }, svg);
+  const tip = tipBox(box);
+  const pick = i => {
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("opacity", .5);
+    dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(PRICES[i][1])); dot.setAttribute("opacity", 1);
+    const note = i === LOW.day ? `${PRICES[i][0]}, 2026 close (low ${money(LOW.value)})` : `${PRICES[i][0]}, 2026 close`;
+    showTip(tip, box, x(i), y(PRICES[i][1]), money(PRICES[i][1]), note, "#F2B65E");
+    box.dataset.day = i;
+  };
+  const hide = () => { cross.setAttribute("opacity", 0); dot.setAttribute("opacity", 0); tip.classList.remove("on"); };
+  const hit = el("rect", { x: m.l - 10, y: 0, width: W - m.l - m.r + 20, height: H, fill: "transparent" }, svg);
+  hit.addEventListener("pointermove", e => {
+    const r = svg.getBoundingClientRect();
+    const i = Math.round((e.clientX - r.left - m.l) / ((W - m.l - m.r) / (PRICES.length - 1)));
+    pick(Math.max(0, Math.min(PRICES.length - 1, i)));
+  });
+  hit.addEventListener("pointerleave", hide);
+  box.tabIndex = 0;
+  box.onfocus = () => pick(+box.dataset.day || 0);
+  box.onblur = hide;
+  box.onkeydown = e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    pick(Math.max(0, Math.min(PRICES.length - 1, (+box.dataset.day || 0) + (e.key === "ArrowRight" ? 1 : -1))));
+  };
+}
+
+/* ---------- Chart 2: segmented bar of the supply ---------- */
+function drawSupply() {
+  const box = document.getElementById("supply-chart");
+  box.replaceChildren();
+  const W = box.clientWidth, H = 74, barY = 38, barH = 28, gap = 2;
+  const total = SUPPLY.reduce((s, p) => s + p.value, 0);
+  const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, "aria-hidden": "true" }, box);
+  const usable = W - gap * (SUPPLY.length - 1);
+  const tip = tipBox(box);
+  let cx = 0;
+  const printed = [];
+  SUPPLY.forEach((p, i) => {
+    const w = usable * p.value / total;
+    p.x0 = cx; p.x1 = cx + w;
+    const r = el("rect", { x: cx, y: barY, width: w, height: barH, rx: 4, fill: p.color, tabindex: 0, role: "img",
+      "aria-label": `${p.name}: ${p.value.toFixed(2)} million BTC, ${(p.value / total * 100).toFixed(1)}%` }, svg);
+    const label = p.value.toFixed(2) + "M";
+    const fits = w >= label.length * 7.4 + 14;
+    if (fits) text(svg, cx + 8, barY + 18.5, label, { fill: "#0C1A2B", "font-weight": 600, "pointer-events": "none" });
+    printed[i] = fits;
+    const cx0 = cx;
+    const show = () => { r.setAttribute("opacity", .85); showTip(tip, box, cx0 + w / 2, barY, `${p.value.toFixed(2)}M BTC, ${(p.value / total * 100).toFixed(1)}%`, p.name, p.color); };
+    const hide = () => { r.setAttribute("opacity", 1); tip.classList.remove("on"); };
+    r.addEventListener("pointerenter", show); r.addEventListener("pointerleave", hide);
+    r.addEventListener("focus", show); r.addEventListener("blur", hide);
+    cx += w + gap;
+  });
+  // brackets: hidden part and the part on display
+  const shown = SUPPLY.slice(1), sx0 = shown[0].x0, sx1 = shown[shown.length - 1].x1;
+  const shownVal = shown.reduce((s, p) => s + p.value, 0);
+  const bracket = (a, b, label, anchor) => {
+    el("path", { d: `M${a + 1},${barY - 6} V${barY - 11} H${b - 1} V${barY - 6}`, fill: "none", stroke: "#8DA0B6", "stroke-width": 1 }, svg);
+    text(svg, anchor === "end" ? b : a, barY - 17, label, { "text-anchor": anchor, fill: "#C3CFDC" });
+  };
+  bracket(0, SUPPLY[0].x1, `Hidden: ${(SUPPLY[0].value / total * 100).toFixed(1)}%`, "start");
+  bracket(sx0, sx1, `On display: ${shownVal.toFixed(2)}M (${(shownVal / total * 100).toFixed(1)}%)`, "end");
+
+  // legend: names in block order, amounts only where the block had no room
+  const legend = document.getElementById("supply-legend");
+  legend.replaceChildren();
+  SUPPLY.forEach((p, i) => {
+    const li = document.createElement("li");
+    const sw = document.createElement("i"); sw.style.background = p.color;
+    const name = document.createElement("span"); name.textContent = p.name;
+    li.append(sw, name);
+    if (!printed[i]) {
+      const v = document.createElement("b"); v.textContent = " " + p.value.toFixed(2) + "M";
+      name.append(" ", v);
+    }
+    legend.appendChild(li);
+  });
+}
+
+/* ---------- Table views ---------- */
+(function tables() {
+  const pt = document.getElementById("price-table");
+  PRICES.forEach(([d, v]) => {
+    const tr = document.createElement("tr");
+    const a = document.createElement("td"); a.textContent = d + ", 2026";
+    const b = document.createElement("td"); b.className = "num"; b.textContent = money(v);
+    tr.append(a, b); pt.appendChild(tr);
+  });
+  const total = SUPPLY.reduce((s, p) => s + p.value, 0);
+  const st = document.getElementById("supply-table");
+  [...SUPPLY, { name: "Total issued", value: total }].forEach(p => {
+    const tr = document.createElement("tr");
+    const a = document.createElement("td"); a.textContent = p.name;
+    const b = document.createElement("td"); b.className = "num"; b.textContent = p.value.toFixed(2) + "M";
+    const c = document.createElement("td"); c.className = "num"; c.textContent = (p.value / total * 100).toFixed(1) + "%";
+    tr.append(a, b, c); st.appendChild(tr);
+  });
+})();
+
+function drawAll() { drawPrice(); drawSupply(); }
+drawAll();
+let lastW = 0;
+new ResizeObserver(entries => {
+  const w = Math.round(entries[0].contentRect.width);
+  if (w !== lastW) { lastW = w; drawAll(); }
+}).observe(document.querySelector("article"));
+</script>
+</body>
+</html>
