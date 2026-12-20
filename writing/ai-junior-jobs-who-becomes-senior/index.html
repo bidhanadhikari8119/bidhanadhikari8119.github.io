@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI and Entry-Level Jobs: Fewer Juniors Today, Fewer Seniors in 2032</title>
+<meta name="description" content="Young workers in AI-exposed jobs are 19% below trend while experienced workers aren't. What Stanford, Harvard, Gartner, METR and an Anthropic trial say about who becomes senior next.">
+<meta name="author" content="Bidhan Adhikari">
+<meta name="theme-color" content="#0C1A2B">
+<link rel="canonical" href="https://bidhanadhikari.com/writing/ai-junior-jobs-who-becomes-senior/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C1A2B'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='600' text-anchor='middle' fill='%23F2B65E'%3EBA%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bidhan Adhikari">
+<meta property="og:title" content="AI took the practice. So who becomes senior?">
+<meta property="og:description" content="Companies are hiring fewer juniors because AI does the routine work. But the routine work is how people become seniors. Here's the data.">
+<meta property="og:url" content="https://bidhanadhikari.com/writing/ai-junior-jobs-who-becomes-senior/">
+<meta property="og:image" content="https://bidhanadhikari.com/writing/ai-junior-jobs-who-becomes-senior/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="No juniors equals no seniors: a young professional looks up at a ladder whose bottom rungs are broken off">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:author" content="https://bidhanadhikari.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI took the practice. So who becomes senior?">
+<meta name="twitter:description" content="Companies are hiring fewer juniors because AI does the routine work. But the routine work is how people become seniors. Here's the data.">
+<meta name="twitter:image" content="https://bidhanadhikari.com/writing/ai-junior-jobs-who-becomes-senior/og.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting",
+ "headline": "AI took the practice. So who becomes senior?",
+ "alternativeHeadline": "AI and Entry-Level Jobs: Fewer Juniors Today, Fewer Seniors in 2032",
+ "description": "Young workers in AI-exposed jobs are 19% below trend while experienced workers aren't. What the data says about who becomes senior next.",
+ "datePublished": "2026-12-19", "dateModified": "2026-12-19",
+ "image": "https://bidhanadhikari.com/writing/ai-junior-jobs-who-becomes-senior/og.png",
+ "mainEntityOfPage": "https://bidhanadhikari.com/writing/ai-junior-jobs-who-becomes-senior/",
+ "author": {"@type": "Person", "name": "Bidhan Adhikari", "url": "https://bidhanadhikari.com/"},
+ "publisher": {"@type": "Person", "name": "Bidhan Adhikari", "url": "https://bidhanadhikari.com/"},
+ "keywords": ["AI entry-level jobs", "junior hiring AI", "AI and young workers", "Stanford canaries in the coal mine", "talent pipeline 2032", "AI skills formation"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..650;1,9..144,400&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0C1A2B; --lake: #122840; --lake-2: #163150;
+    --snow: #EAF0F6; --text: #C3CFDC; --mist: #9DB0C5; --axis: #8DA0B6; --quiet: #7F94AB;
+    --saffron: #F2B65E; --glacier: #7CCFDB;
+    --line: rgba(157, 176, 197, 0.18); --grid: rgba(157, 176, 197, 0.13);
+    --display: "Fraunces", Georgia, serif;
+    --body: "Instrument Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--ink); color: var(--text);
+    font: 400 1.08rem/1.75 var(--body); -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--snow); text-decoration-color: rgba(242, 182, 94, .6); text-underline-offset: 3px; }
+  a:hover { color: var(--saffron); }
+  ::selection { background: var(--saffron); color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--saffron); outline-offset: 3px; border-radius: 4px; }
+  strong { color: var(--snow); font-weight: 600; }
+
+  /* Top bar */
+  .top {
+    max-width: 62rem; margin: 0 auto; padding: 1.4rem clamp(1.2rem, 4vw, 2rem);
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .me { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--snow); font-weight: 600; }
+  .me img { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--saffron); object-fit: cover; }
+  .back { font-size: .95rem; color: var(--mist); text-decoration: none; }
+  .back:hover { color: var(--saffron); }
+
+  /* Article */
+  article { max-width: 44rem; margin: 0 auto; padding: 1.5rem clamp(1.2rem, 4vw, 2rem) 4rem; }
+  h1 {
+    font: 600 clamp(2.15rem, 5.4vw, 3.3rem)/1.08 var(--display); font-variation-settings: "opsz" 72;
+    color: var(--snow); margin: 1.2rem 0 1.1rem; letter-spacing: -.01em; text-wrap: balance;
+  }
+  .byline { display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; font-size: .95rem; color: var(--mist); margin-bottom: 2.4rem; }
+  .lede { font-size: 1.2rem; line-height: 1.7; color: var(--snow); }
+  h2 {
+    font: 600 1.65rem/1.25 var(--display); font-variation-settings: "opsz" 48; color: var(--snow);
+    margin: 3.2rem 0 1rem; text-wrap: balance;
+  }
+  h2 + p.kicker { font-size: 1.15rem; color: var(--snow); }
+  p { margin: 0 0 1.2rem; }
+  ul, ol { padding-left: 1.3rem; margin: 0 0 1.4rem; }
+  li { margin-bottom: .6rem; }
+  li::marker { color: var(--saffron); }
+
+  .short {
+    background: var(--lake); border: 1px solid var(--line); border-radius: 16px;
+    padding: 1.4rem 1.6rem .6rem; margin: 2.2rem 0;
+  }
+  .short h2 { margin-top: 0; font-size: 1.3rem; }
+
+  /* Tables scroll sideways on small screens instead of breaking the page */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.6rem 0 2rem; border: 1px solid var(--line); border-radius: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: .98rem; line-height: 1.55; }
+  .wide table { min-width: 34rem; }
+  th, td { text-align: left; vertical-align: top; padding: .85rem 1rem; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  thead th { color: var(--snow); font-weight: 600; background: rgba(18, 40, 64, .8); }
+  tbody th { color: var(--snow); font-weight: 600; white-space: nowrap; }
+  .scroll-hint { display: none; font-size: .85rem; color: var(--quiet); margin: -1.4rem 0 1.8rem; }
+  @media (max-width: 600px) { .wide + .scroll-hint { display: block; } }
+
+  /* Charts */
+  figure { margin: 2rem 0 2.4rem; background: var(--lake); border: 1px solid var(--line); border-radius: 16px; padding: 1.3rem 1.3rem 1rem; }
+  figure h3 { font: 600 1.12rem/1.35 var(--body); color: var(--snow); margin: 0 0 .2rem; }
+  figure .sub { font-size: .92rem; color: var(--mist); margin: 0 0 .8rem; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; overflow: visible; }
+  .chart svg text { font-family: var(--body); }
+  figcaption { font-size: .85rem; line-height: 1.55; color: var(--quiet); margin-top: .8rem; }
+  details { margin-top: .7rem; font-size: .92rem; }
+  summary { cursor: pointer; color: var(--mist); }
+  summary:hover { color: var(--snow); }
+  details table { margin-top: .6rem; font-size: .9rem; }
+  details td, details th { padding: .45rem .7rem; }
+  details td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tip {
+    position: absolute; pointer-events: none; z-index: 3; min-width: 8rem;
+    background: #0A1624; border: 1px solid rgba(157, 176, 197, .3); border-radius: 10px;
+    padding: .5rem .7rem; font-size: .85rem; line-height: 1.4; color: var(--mist);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .35); opacity: 0; transition: opacity .12s;
+  }
+  .tip.on { opacity: 1; }
+  .tip b { display: block; color: var(--snow); font-size: 1rem; font-weight: 600; }
+  .tip .key { display: inline-block; width: 12px; height: 2px; vertical-align: middle; margin-right: .4rem; }
+  .legend { list-style: none; padding: 0; margin: .9rem 0 0; display: grid; gap: .35rem; font-size: .92rem; color: var(--mist); }
+  .legend li { margin: 0; display: flex; gap: .55rem; align-items: baseline; }
+  .legend i { flex: none; width: 12px; height: 12px; border-radius: 3px; transform: translateY(1px); }
+  .legend b { color: var(--snow); font-weight: 600; }
+
+  .note { font-size: .92rem; font-style: italic; color: var(--mist); border-top: 1px solid var(--line); padding-top: 1.4rem; margin-top: 3rem; }
+  .sources { font-size: .95rem; padding-left: 1.2rem; }
+  .sources li { margin-bottom: .5rem; }
+  .sources span { color: var(--quiet); }
+
+  .cta {
+    margin-top: 3rem; padding: 1.6rem; border-radius: 16px;
+    background: linear-gradient(140deg, rgba(22, 49, 80, .9), rgba(18, 40, 64, .5));
+    border: 1px solid rgba(124, 207, 219, .18);
+    display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; align-items: center;
+  }
+  .cta img { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--saffron); object-fit: cover; }
+  .cta p { margin: 0 0 .8rem; color: var(--snow); }
+  .cta .links { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .btn {
+    display: inline-block; padding: .55rem 1rem; border-radius: 10px; font-size: .95rem; font-weight: 600; text-decoration: none;
+    border: 1px solid rgba(242, 182, 94, .55); color: var(--saffron);
+  }
+  .btn.solid { background: var(--saffron); color: var(--ink); border-color: var(--saffron); }
+  .btn:hover { background: var(--saffron); color: var(--ink); }
+  @media (max-width: 520px) { .cta { grid-template-columns: 1fr; } }
+  footer { text-align: center; font-size: .85rem; color: var(--quiet); padding: 0 1rem 3rem; }
+  footer a { color: var(--mist); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tip { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="me" href="/"><img src="/avatar.jpg" alt="" width="42" height="42">Bidhan Adhikari</a>
+  <a class="back" href="/#analyses">See all my work</a>
+</header>
+
+<article>
+  <h1>AI took the practice. So who becomes senior?</h1>
+  <div class="byline">
+    <span>By <a href="/">Bidhan Adhikari</a></span>
+    <span><time datetime="2026-12-19">December 19, 2026</time></span>
+    <span>10 min read</span>
+  </div>
+
+  <p class="lede">On December 11, Bloomberg reported that Goldman Sachs is weighing a cut of at least 10% to its annual junior hiring in investment banking, partly because AI tools now do more of the junior work. Nothing is final. But when I read it, I didn't think about Goldman. I thought about 2032.</p>
+  <p>Here is the question I couldn't let go of: if companies stop growing juniors today, who becomes the senior who checks the AI six years from now? I spent the week going through the actual data, from Stanford, Harvard, Gartner, an independent AI testing lab and a small randomized trial. This is what I found, and where I think the real risk sits.</p>
+  <p>I'll be honest about why this one is personal. I finished my master's this year and I'm looking for my first analyst role in the US. The "first job" in this story is the job I'm trying to get.</p>
+
+  <section class="short" aria-labelledby="short">
+    <h2 id="short">The short version</h2>
+    <ul>
+      <li>Young workers (22 to 25) in the jobs most exposed to AI are now 19% below where their employment would be if it had kept pace. A year earlier the gap was 15%. Experienced workers in the same jobs show no comparable gap.</li>
+      <li>It isn't layoffs. It's mostly hiring that never happens.</li>
+      <li>Companies are saying it out loud: 54% of finance leaders in a Gartner survey plan to pay for next year's AI spending partly by cutting headcount and costs.</li>
+      <li>The catch: AI is still weak at judgment, and AI can't reliably grade AI. Checking the work needs experienced people, and experience is built in the junior years.</li>
+      <li>Some companies are betting the other way. IBM says it is tripling US entry-level hiring.</li>
+    </ul>
+  </section>
+
+  <h2>What changed: AI went from answering to doing</h2>
+  <p>In 2023, AI mostly answered. You asked a question and checked the reply. By 2026, AI agents do multi-step tasks on their own: they write the code, run it, fix the error and try again.</p>
+  <p>METR, an independent lab that tests AI models, measures this in a way I find easy to understand: how long a task, in human working time, can an agent finish by itself? In its November 2026 update, METR said that length is <strong>doubling roughly every 3.6 months</strong>, and that models usually match or outperform skilled humans on its coding and optimization tasks.</p>
+  <p>So the routine work that used to fill a junior's first two years (the first draft of the model, the data cleaning, the slide that someone senior marks up) is exactly the work that got cheap.</p>
+  <p>But the same report had two findings that matter more for this story:</p>
+  <ul>
+    <li>On <strong>judgment</strong>, making good calls when feedback is slow and messy, AI agents still look worse than human experts.</li>
+    <li>When one model grades work from an equally strong or stronger model, it <strong>overrates</strong> it. AI can't simply check itself.</li>
+  </ul>
+  <p>A banking benchmark shows what that looks like in practice. Researchers from Handshake AI and McGill built BankerToolBench with 502 bankers and gave nine models the everyday tasks of a junior investment banker. The best model failed nearly half of the grading criteria, and the bankers rated <strong>0% of its outputs as client-ready</strong>.</p>
+  <p>That's the gap. AI can produce the draft. Someone with years of practice still has to know whether the draft is right.</p>
+
+  <h2>The data: the first rung is thinning</h2>
+  <p>Stanford's Digital Economy Lab tracks payroll records for millions of American workers through ADP, now through June 2026. For workers aged 22 to 25 in the jobs most exposed to AI, employment sits <strong>19% below</strong> where it would be if it had kept pace with their peers. At the previous update the gap was 15%. It's widening.</p>
+
+  <figure aria-labelledby="gap-title">
+    <h3 id="gap-title">Employment gap for 22 to 25 year olds in the most AI-exposed jobs</h3>
+    <p class="sub">How far below its kept-pace path employment sits, by data update</p>
+    <div class="chart" role="img" aria-label="Bar chart. At the July 2025 data update the gap was 15%. At the June 2026 update it was 19%.">
+      <svg viewBox="0 0 600 220" aria-hidden="true">
+        <line x1="40" x2="590" y1="190" y2="190" stroke="rgba(157,176,197,.35)"/>
+        <rect x="110" y="64" width="150" height="126" rx="6" fill="#7F94AB"/>
+        <text x="185" y="52" text-anchor="middle" fill="#EAF0F6" font-size="22" font-weight="600">15%</text>
+        <text x="185" y="212" text-anchor="middle" fill="#8DA0B6" font-size="14">July 2025 update</text>
+        <rect x="340" y="30" width="150" height="160" rx="6" fill="#F2B65E"/>
+        <text x="415" y="18" text-anchor="middle" fill="#EAF0F6" font-size="22" font-weight="600">19%</text>
+        <text x="415" y="212" text-anchor="middle" fill="#8DA0B6" font-size="14">June 2026 update</text>
+      </svg>
+    </div>
+    <figcaption>Source: Stanford Digital Economy Lab, "Canaries in the Coal Mine?", revised August 2026. ADP payroll data. The authors describe these as early, descriptive indicators.</figcaption>
+  </figure>
+
+  <p>Two details in that research changed how I think about it.</p>
+  <p>First, <strong>experienced workers in the same jobs show no comparable gap</strong>. The person with ten years in is fine. The person trying to get year one is not.</p>
+  <p>Second, Stanford says the drop comes mainly from <strong>reduced hiring of young workers rather than increased separations</strong>. Nobody gets walked out of the building. The door just stops opening. You graduate, you apply, and the seat that existed three years ago is never posted.</p>
+  <p>Harvard economists Hosseini and Lichtinger found the same pattern from inside companies. They followed about 65 million workers at more than 280,000 firms. At firms that brought generative AI into their work, junior employment declined by about 9% after six quarters. Senior employment stayed largely unchanged.</p>
+
+  <h2>The honest part: is AI really the cause?</h2>
+  <p>Not the whole cause. Interest rates jumped in 2022. Tech companies over-hired during the pandemic. And Stanford calls its own numbers early, descriptive indicators, not proof.</p>
+  <p>But the Stanford team did test the interest-rate story directly, and it didn't hold up well. The most AI-exposed jobs turned out to be <em>less</em> sensitive to interest rates, and the researchers wrote that the evidence "does not suggest they are a good explanation." With their strictest controls, the drop becomes significant only in 2024, the same window when AI agents went from answering to doing.</p>
+  <p>That's not proof. But it's getting hard to wave away.</p>
+
+  <h2>It isn't an accident. It's in writing.</h2>
+  <p>At the end of November, Gartner surveyed 150 finance executives at large companies.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">What finance leaders told Gartner</th><th scope="col" style="text-align:right">Share</th></tr></thead>
+      <tbody>
+        <tr><td>Expect AI to drive headcount cuts in sales, general and admin roles</td><td style="text-align:right">70%</td></tr>
+        <tr><td>Plan to fund 2027 AI spending increases through headcount and cost cuts</td><td style="text-align:right">54%</td></tr>
+        <tr><td>Went over their initial AI budget this year</td><td style="text-align:right">47%</td></tr>
+        <tr><td>Plan to grow headcount next year</td><td style="text-align:right">43%</td></tr>
+        <tr><td>Plan to cut headcount next year</td><td style="text-align:right">41%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>In four words, the bet is: fewer people, more AI.</p>
+  <p>And the AI bill is real. In the third quarter of 2026 alone, Amazon, Alphabet, Microsoft and Meta spent about <strong>$201.9 billion</strong> on capital expenditure, mostly data centers and chips for AI, according to their own filings.</p>
+
+  <figure aria-labelledby="capex-title">
+    <h3 id="capex-title">Capital spending in one quarter (Q3 2026)</h3>
+    <p class="sub">Billions of US dollars, from company filings</p>
+    <div class="chart" role="img" aria-label="Horizontal bars. Amazon 77.3 billion, Alphabet 51.4 billion, Microsoft 39.4 billion, Meta 33.9 billion. Total 201.9 billion dollars.">
+      <svg viewBox="0 0 600 210" aria-hidden="true">
+        <g font-size="15" fill="#C3CFDC">
+          <text x="0" y="36">Amazon</text><rect x="100" y="18" width="420" height="26" rx="5" fill="#F2B65E"/><text x="528" y="37" fill="#EAF0F6" font-weight="600">$77.3B</text>
+          <text x="0" y="82">Alphabet</text><rect x="100" y="64" width="279" height="26" rx="5" fill="#7CCFDB"/><text x="387" y="83" fill="#EAF0F6" font-weight="600">$51.4B</text>
+          <text x="0" y="128">Microsoft</text><rect x="100" y="110" width="214" height="26" rx="5" fill="#7CCFDB"/><text x="322" y="129" fill="#EAF0F6" font-weight="600">$39.4B</text>
+          <text x="0" y="174">Meta</text><rect x="100" y="156" width="184" height="26" rx="5" fill="#7CCFDB"/><text x="292" y="175" fill="#EAF0F6" font-weight="600">$33.9B</text>
+        </g>
+        <text x="100" y="204" fill="#8DA0B6" font-size="13">Total: $201.9 billion in three months</text>
+      </svg>
+    </div>
+    <figcaption>Source: Q3 2026 10-Q and 8-K filings on SEC EDGAR. "Mostly for AI" follows the companies' own guidance.</figcaption>
+  </figure>
+
+  <p>Everyone else rents that computing power on a meter, and the meter runs hot. When the bill spikes, the easiest cost to cut isn't a person you'd have to fire. It's the junior seat you simply never open.</p>
+  <p>To be fair, the same survey shows a split: 43% plan to grow headcount and 41% plan cuts. So cutting the bottom rung isn't a law of nature. It's a choice. Even Gartner's own analyst, Nauman Abbasi, warns that many CFOs are "treating AI as a cost-reduction project."</p>
+
+  <h2>How seniors are actually made</h2>
+  <p>Nobody becomes a senior engineer, banker or accountant by reading a manual. You get there by doing the routine work, making small mistakes while they're still cheap, and having someone experienced catch them. For years.</p>
+  <p>That routine work is exactly what AI now takes. And seniors don't stay forever. They retire, burn out, move on. Skip a few classes of juniors, and by 2032 the layer that should be stepping up just isn't there.</p>
+  <p>We already have a first look at what happens when you hand the practice to AI. In January 2026, Anthropic ran a randomized trial with 52 mostly junior software engineers learning a Python library they had never used. Half had an AI assistant. Half coded by hand. Then everyone took the same quiz, with no AI allowed.</p>
+
+  <figure aria-labelledby="quiz-title">
+    <h3 id="quiz-title">Quiz score after learning a new Python library</h3>
+    <p class="sub">Average score, same quiz, no AI allowed during the quiz</p>
+    <div class="chart" role="img" aria-label="Bar chart. Engineers who learned by hand averaged 67%. Engineers who learned with an AI assistant averaged 50%.">
+      <svg viewBox="0 0 600 230" aria-hidden="true">
+        <line x1="40" x2="590" y1="196" y2="196" stroke="rgba(157,176,197,.35)"/>
+        <rect x="110" y="40" width="150" height="156" rx="6" fill="#EAF0F6"/>
+        <text x="185" y="28" text-anchor="middle" fill="#EAF0F6" font-size="22" font-weight="600">67%</text>
+        <text x="185" y="218" text-anchor="middle" fill="#8DA0B6" font-size="14">Learned by hand</text>
+        <rect x="340" y="80" width="150" height="116" rx="6" fill="#F2B65E"/>
+        <text x="415" y="68" text-anchor="middle" fill="#EAF0F6" font-size="22" font-weight="600">50%</text>
+        <text x="415" y="218" text-anchor="middle" fill="#8DA0B6" font-size="14">Learned with AI</text>
+      </svg>
+    </div>
+    <figcaption>Source: Anthropic, "How AI assistance impacts the formation of coding skills", January 29, 2026. Bars start at zero and are drawn to scale.</figcaption>
+  </figure>
+
+  <p>The hand-coders averaged 67%. The AI group averaged 50%. And the biggest gap was on debugging: spotting what's broken, and why. That is the exact skill you need to check AI's work.</p>
+  <p>It's one small study, so I hold it lightly. But one detail gives me hope: the people who kept their skills were the ones who used AI to ask <em>why</em>, not just to get the answer.</p>
+  <p>Put it together and the risk is simple to say: <strong>the junior job was never just cheap labor. It was the practice.</strong></p>
+
+  <h2>Is anyone betting the other way?</h2>
+  <p>Yes, including a company that sells AI.</p>
+  <p>IBM says it is tripling its US entry-level hiring in 2026. Its HR chief, Nickle LaMoreaux, asked what happens in three to five years if you stop. Her answer: "There's no pipeline; the well simply dries up."</p>
+  <p>What I find most useful is that IBM didn't bring back the old junior job. It rewrote it: less routine work, more time with customers, more time checking what AI produces.</p>
+  <p>Companies that swung too far are already swinging back. Klarna leaned hard on AI for customer service until its CEO admitted the result was "lower quality" and started hiring people again. And in a Robert Half survey of US hiring managers this year, 32% of those who cut positions after bringing in AI have since added them back.</p>
+
+  <h2>My read: who checks the AI in 2032?</h2>
+  <p>Not the AI. The evidence says it overrates its own kind.</p>
+  <p>And not a senior you can buy off the shelf, because every firm that skipped the same years will be shopping in the same empty store. The companies that delete the bottom rung will spend the next decade bidding against each other for a shrinking pool of experienced people. The ones that rewrite it, where AI takes the routine and people practice the judgment, will grow their own.</p>
+  <p>AI can do a lot of the junior's work. It can't do the junior's job, because the job was becoming a senior.</p>
+
+  <h2>What I'd do with this</h2>
+  <ul>
+    <li><strong>If you're early in your career (like me):</strong> use AI to understand, not to skip. Ask it why. Be the person who can tell when the output is wrong, because that's the skill the data says is scarce.</li>
+    <li><strong>If you hire:</strong> don't ask "can AI do this junior's tasks?" Ask "who will check the AI in five years, and where are they practicing today?"</li>
+    <li><strong>If you lead a team:</strong> the IBM model is worth copying. Keep the seat, change the work.</li>
+  </ul>
+
+  <p class="note">I also made this into a short video for my explainer channel, <a href="https://www.youtube.com/@HardMargin1" target="_blank" rel="noopener">HardMargin</a>. Some sources here are surveys or early indicators, and I've said so where it matters.</p>
+
+  <h2 style="margin-top:1.6rem">Sources</h2>
+  <ul class="sources">
+    <li>Goldman Sachs weighing a cut of at least 10% to junior investment-banking recruitment, Bloomberg <span>Dec 11, 2026</span></li>
+    <li><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">AI R&amp;D-relevant model capabilities are improving rapidly and are getting harder to measure</a>, METR <span>Nov 20, 2026</span></li>
+    <li><a href="https://arxiv.org/abs/2604.11304" target="_blank" rel="noopener">BankerToolBench</a>, Handshake AI and McGill, arXiv <span>Apr 2026</span></li>
+    <li><a href="https://digitaleconomy.stanford.edu/news/canariesaug26/" target="_blank" rel="noopener">No widespread displacement, but the AI employment gap for young workers has widened to 19%</a>, Stanford Digital Economy Lab <span>Aug 12, 2026</span></li>
+    <li><a href="https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/" target="_blank" rel="noopener">Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence</a>, Stanford Digital Economy Lab <span>rev. Aug 2026</span></li>
+    <li><a href="https://digitaleconomy.stanford.edu/news/canaries-interest-rates-and-timinga-more-on-recent-drivers-of-employment-changes-for-young-workers/" target="_blank" rel="noopener">Canaries, Interest Rates, and Timing</a>, Stanford Digital Economy Lab <span>Feb 9, 2026</span></li>
+    <li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5425555" target="_blank" rel="noopener">Generative AI as Seniority-Biased Technological Change</a>, Hosseini and Lichtinger <span>May 2026 version</span></li>
+    <li><a href="https://www.gartner.com/en/newsroom/press-releases/2026-11-30-gartner-says-enterprises-risk-undermining" target="_blank" rel="noopener">Gartner Says Enterprises Risk Undermining AI Returns Through Early SG&amp;A Cuts</a> <span>Nov 30, 2026</span></li>
+    <li>Q3 2026 capital expenditure: Amazon, Alphabet, Microsoft and Meta 10-Q and 8-K filings, <a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC EDGAR</a></li>
+    <li><a href="https://www.anthropic.com/research/AI-assistance-coding-skills" target="_blank" rel="noopener">How AI assistance impacts the formation of coding skills</a>, Anthropic <span>Jan 29, 2026</span></li>
+    <li><a href="https://www.ibm.com/think/news/entry-level-roles-get-reset-ai" target="_blank" rel="noopener">The bottom rung returns as AI reshapes entry-level jobs</a>, IBM Think <span>Mar 2, 2026</span></li>
+    <li><a href="https://www.customerexperiencedive.com/news/klarna-reinvests-human-talent-customer-service-AI-chatbot/747586/" target="_blank" rel="noopener">Klarna changes its AI tune and again recruits humans for customer service</a>, CX Dive, quoting Bloomberg <span>May 9, 2025</span></li>
+    <li><a href="https://www.roberthalf.com/us/en/insights/navigating-ai-adoption" target="_blank" rel="noopener">Navigating AI adoption</a>, Robert Half <span>2026</span></li>
+  </ul>
+
+  <aside class="cta" aria-label="About the author">
+    <img src="/avatar.jpg" alt="" width="64" height="64">
+    <div>
+      <p>I'm Bidhan, a data and business analyst. I write about data, markets and the mechanics behind tech headlines.</p>
+      <div class="links">
+        <a class="btn solid" href="https://www.linkedin.com/in/bidhan-adhikari-a67582269" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a class="btn" href="/#analyses">See my projects and analyses</a>
+      </div>
+    </div>
+  </aside>
+</article>
+
+<footer>© 2026 Bidhan Adhikari. <a href="/">Back to bidhanadhikari.com</a></footer>
+</body>
+</html>
