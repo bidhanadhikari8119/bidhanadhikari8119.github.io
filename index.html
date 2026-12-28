@@ -28,6 +28,7 @@
  "knowsAbout": ["SQL", "PostgreSQL", "Python", "Excel", "Power BI", "Tableau", "Machine learning", "Financial analysis"]}
 </script>
 <link rel="preload" href="drones-v2.bin" as="fetch" type="application/octet-stream" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Bidhan Adhikari: Writing" href="https://bidhanadhikari.com/writing/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..650&family=Instrument+Sans:wght@400..600&family=Silkscreen&display=swap" rel="stylesheet">
@@ -488,6 +489,7 @@
       <li><a href="#projects">/projects</a></li>
       <li><a href="#research">/research</a></li>
       <li><a href="#analyses">/analyses</a></li>
+      <li><a href="/writing/">/writing</a></li>
       <li><a href="#play">/play</a></li>
       <li><a href="#contact">/contact</a></li>
       <li><a class="resume-link" href="Bidhan-Adhikari-Resume.pdf" target="_blank" rel="noopener">Résumé ↓</a></li>
@@ -750,6 +752,24 @@ const PROJECTS = [
     imageSize: [1873, 927],
     imageAlt: "NepalScape home page: Everest above the clouds, the line From the top of the world to the jungle floor, and an Ask anything about Nepal search box",
     imageLink: "https://nepalscape.com",
+  },
+  {
+    featured: true,
+    kicker: "Analytics project",
+    title: "How the Big 4 US banks handle complaints",
+    summary: "A charge I didn't make showed up on my card, and it took an hour of calls to sort out. So I asked: when customers complain, how fast do the big banks respond, and how often do they give money back? Five years of complaints from the CFPB's public database.",
+    results: [
+      ["344,478", "complaints against Bank of America, Chase, Citi and Wells Fargo, 2022 to 2026"],
+      ["99.5%", "of the 1,588 late responses came from one bank, Bank of America"],
+      ["3x", "Bank of America gives money back 3x as often as JPMorgan (24.6% vs 7.9%)"],
+    ],
+    detail: "For a charge the customer didn't make, Bank of America refunded 55.8% of complaints and JPMorgan 19.0%. Complaints rose 30.8% in 2025, and 2026 has already passed that. Along the way I found and fixed a time zone shift that put 15.3% of complaints on the wrong day.",
+    tools: ["Python", "CFPB API", "PostgreSQL", "Power BI", "DAX"],
+    link: "https://github.com/bidhanadhikari8119/cfpb-bank-complaints",
+    image: "cfpb-dashboard.webp",
+    imageSize: [1440, 794],
+    imageNote: "Click the dashboard to see it full size.",
+    imageAlt: "Power BI dashboard comparing complaints at Bank of America, Citibank, JPMorgan Chase and Wells Fargo from 2022 to 2026: totals, response within 15 days, money paid back by bank, top issues and payouts by product",
   },
   {
     featured: true,
@@ -1096,9 +1116,9 @@ document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
       vColor = mix(vec3(1.0, 0.92, 0.8) * mix(0.95, 0.45 + 0.6 * depth, inSphere), aColor, k3);
       vAlpha = mix(0.4 * flicker, 0.85, k1);                         // dim, twinkling lights on the ground
       vAlpha = mix(vAlpha, 0.15 + 0.85 * depth, inSphere);             // the far side of the sphere is fainter
-      vAlpha = mix(vAlpha, mix(1.0, 0.9 + 0.1 * sin(t * 2.4 + aSeed.z * 60.0), settled), k3);
+      vAlpha = mix(vAlpha, mix(1.0, 0.95 + 0.05 * sin(t * 2.4 + aSeed.z * 60.0), settled), k3);
       gl_Position = vec4(pos.x / uRes.x * 2.0 - 1.0, 1.0 - pos.y / uRes.y * 2.0, 0.0, 1.0);
-      gl_PointSize = max(1.0, uDot * uDpr * mix(mix(0.4, 0.5, k1), 1.0, k3) * mix(1.0, 0.45 + 0.75 * depth, inSphere));
+      gl_PointSize = max(1.0, uDot * uDpr * mix(mix(0.4, 0.5, k1), 1.0 + 0.15 * settled, k3) * mix(1.0, 0.45 + 0.75 * depth, inSphere));
     }`;
   const FRAG = `
     precision mediump float;

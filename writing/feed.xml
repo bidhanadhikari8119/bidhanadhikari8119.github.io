@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Bidhan Adhikari: Writing</title>
+    <link>https://bidhanadhikari.com/writing/</link>
+    <atom:link href="https://bidhanadhikari.com/writing/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>The data behind tech and market headlines, laid out so you can judge it yourself.</description>
+    <language>en-us</language>
+    <item>
+      <title>Fewer juniors today: who becomes senior in 2032?</title>
+      <link>https://bidhanadhikari.com/writing/ai-junior-jobs-who-becomes-senior/</link>
+      <guid>https://bidhanadhikari.com/writing/ai-junior-jobs-who-becomes-senior/</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 -0500</pubDate>
+      <description>Young workers in AI-exposed jobs are 19% below trend while experienced workers aren't. What Stanford, Harvard, Gartner, METR and an Anthropic trial say about who becomes senior next.</description>
+    </item>
+    <item>
+      <title>Why Bitcoin fell when AI found cracks in the math</title>
+      <link>https://bidhanadhikari.com/writing/why-bitcoin-fell-ai-cryptography/</link>
+      <guid>https://bidhanadhikari.com/writing/why-bitcoin-fell-ai-cryptography/</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 -0500</pubDate>
+      <description>Bitcoin dropped from about $60,000 to $41,000 in a few days. Most headlines blamed quantum computers. That isn't quite what happened.</description>
+    </item>
+  </channel>
+</rss>
